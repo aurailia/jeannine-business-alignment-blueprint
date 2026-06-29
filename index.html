@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeannine Human Design Business Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff8fc7; --pink-deep:#e95fa6; --teal:#5ad7d0; --teal-deep:#2bb3ab;
+  --violet:#9b6dff; --magenta:#ff6fb0;
+  --ink:#140f29; --ink-2:#1c1640; --panel:#211a47; --panel-2:#1a1438;
+  --text:#fbf7ff; --text-soft:#e4dcf5; --muted:#b3a4d2;
+  --gold:#ffd89b; --cream:#fdf7ef;
+  --line:rgba(255,180,225,0.16);
+  --line-2:rgba(120,200,220,0.18);
+  --grad:linear-gradient(120deg,#ff8fc7 0%,#9b6dff 50%,#5ad7d0 100%);
+  --grad-text:linear-gradient(110deg,#ffa6d4,#b98cff 55%,#6fe0d8);
+  --biz-grad:linear-gradient(120deg,rgba(255,143,199,.16),rgba(155,109,255,.12));
+  --biz-line:rgba(255,143,199,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);line-height:1.72;overflow-x:hidden}
+
+/* cosmic bg */
+.cosmos{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(ellipse 70% 50% at 12% 8%,rgba(255,143,199,.26),transparent 60%),
+  radial-gradient(ellipse 60% 50% at 88% 14%,rgba(90,215,208,.22),transparent 60%),
+  radial-gradient(ellipse 80% 60% at 50% 100%,rgba(155,109,255,.26),transparent 65%),
+  linear-gradient(180deg,#120c25 0%,#160f2e 45%,#0f0a20 100%);}
+.stars{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,4s) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.85;transform:scale(1.25)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:54px 54px;}
+
+/* ===== LAYOUT: sidebar + content ===== */
+.shell{display:flex;min-height:100vh;max-width:1500px;margin:0 auto}
+.sidebar{width:300px;flex:0 0 300px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:30px 20px;border-right:1px solid var(--line);background:rgba(16,11,33,.6);backdrop-filter:blur(14px);scrollbar-width:thin}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;transition:opacity .2s}
+.brand:hover{opacity:.82}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 8px 24px -8px rgba(255,143,199,.6)}
+.brand .bt{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text)}
+.brand .bt span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.side-name{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;margin:18px 0 4px;line-height:1.1}
+.side-sub{font-size:.78rem;color:var(--muted);margin-bottom:20px}
+.side-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.side-stats .chip{font-size:.64rem;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft)}
+.navlist{list-style:none;display:flex;flex-direction:column;gap:3px}
+.navlist button{width:100%;text-align:left;background:transparent;border:none;color:var(--text-soft);font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:500;
+  padding:11px 14px;border-radius:12px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:11px}
+.navlist button .nx{font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:18px}
+.navlist button:hover{background:rgba(255,143,199,.08);color:#fff}
+.navlist button.active{background:var(--grad);color:#1a1330;font-weight:600;box-shadow:0 8px 22px -10px rgba(255,143,199,.7)}
+.navlist button.active .nx{color:rgba(26,19,48,.7)}
+.side-cta{margin-top:24px;display:block;text-align:center;font-weight:600;font-size:.85rem;color:#1a1330;background:var(--grad);padding:12px;border-radius:12px;text-decoration:none;transition:transform .25s}
+.side-cta:hover{transform:translateY(-2px)}
+
+.content{flex:1;min-width:0;padding:0 0 80px}
+@media(min-width:981px){
+  /* desktop: each panel scrolls inside a fixed-height content column so one tall
+     panel can't keep growing the whole document (prevents the artifact frame from
+     repeatedly re-measuring/reloading on long tabs like Practices) */
+  .content{height:100vh;overflow-y:auto;padding-bottom:0;scroll-behavior:auto}
+}
+
+/* ===== SLIM STICKY IDENTITY BAR ===== */
+.idbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px 56px;border-bottom:1px solid var(--line);
+  background:rgba(18,12,37,.82);backdrop-filter:blur(16px)}
+.idbar .who{font-family:'Fraunces',serif;font-size:1.05rem;color:#fff;font-weight:400}
+.idbar .who b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.idbar .pills{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.idbar .pill{font-size:.66rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft);white-space:nowrap}
+
+/* mobile top tabs (hidden on desktop) */
+.mobilebar{display:none}
+
+/* ===== PANELS ===== */
+.panels{padding:0}
+.panel{display:none;padding:46px 56px 30px}
+.panel.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.eyebrow2{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:14px}
+.panel h2.title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:8px}
+.panel h2.title em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{font-size:1.12rem;line-height:1.75;color:var(--text);opacity:.92;max-width:1010px;margin:14px 0 8px}
+
+/* banner pull-quote */
+.banner{margin:30px 0;padding:22px 26px;border-left:3px solid;border-image:var(--grad) 1;
+  background:linear-gradient(120deg,rgba(255,143,199,.1),rgba(90,215,208,.06));border-radius:0 16px 16px 0}
+.banner p{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;line-height:1.4;color:#fff;margin:0}
+
+h3.sec{font-family:'Fraunces',serif;font-weight:400;font-size:1.7rem;margin:40px 0 8px;color:#fff}
+h4.sub{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:30px 0 12px}
+p.body{color:var(--text-soft);margin-bottom:16px;font-size:1.08rem;line-height:1.8;max-width:1010px}
+p.body b{color:#fff;font-weight:600}
+em.i{font-style:italic;color:#fff}
+
+/* two-column card row */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.bigcard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(8px)}
+.bigcard h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#fff;margin-bottom:14px}
+.bigcard p{color:var(--text-soft);font-size:1rem;margin-bottom:13px}
+
+/* BUSINESS callout box */
+.bizbox{margin:26px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--biz-line);
+  background:radial-gradient(ellipse at top left,rgba(255,143,199,.14),rgba(155,109,255,.05) 60%),rgba(33,20,55,.55)}
+.bizbox .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bizbox p{color:var(--text-soft);font-size:1.06rem;line-height:1.75;margin-bottom:12px}
+.bizbox p:last-child{margin-bottom:0}
+.bizbox p b{color:#fff}
+
+/* IN PRACTICE list */
+.practice{margin:24px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--line);background:rgba(28,22,64,.4)}
+.practice .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.practice ul{list-style:none}
+.practice li{position:relative;padding:16px 0 16px 30px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+.practice li:last-child{border-bottom:none}
+.practice li::before{content:"→";position:absolute;left:0;top:16px;color:var(--pink);font-weight:700}
+.practice li b{color:#fff;font-weight:600;display:block;margin-bottom:4px;font-size:1.08rem}
+.practice li b+br{display:none}
+.practice.stop li::before{content:"⛔";font-size:.95rem}
+.practice.start li::before{content:"✨";font-size:.95rem}
+
+/* spark bullets */
+ul.spark{list-style:none;margin:6px 0 18px;max-width:1010px}
+ul.spark li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+ul.spark li::before{content:"✦";position:absolute;left:0;top:1px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:.85rem}
+ul.spark li b{color:#fff;font-weight:600}
+ol.steps{list-style:none;counter-reset:s;margin:6px 0 18px;max-width:1010px}
+ol.steps li{position:relative;padding-left:44px;margin-bottom:13px;color:var(--text-soft);font-size:1.02rem}
+ol.steps li b{color:#fff}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);color:var(--pink);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+/* sub-tabs */
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px;padding:7px;border-radius:16px;background:rgba(28,22,64,.5);border:1px solid var(--line);width:fit-content;max-width:100%}
+.subtab{font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;color:var(--text-soft);background:transparent;border:none;padding:9px 18px;border-radius:11px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:7px}
+.subtab:hover{color:#fff}
+.subtab.active{background:var(--grad);color:#1a1330;font-weight:600}
+.subpanel{display:none}
+.subpanel.active{display:block;animation:fade .35s ease}
+
+/* expandable */
+.exp{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;background:rgba(33,26,71,.4)}
+.exp summary{cursor:pointer;padding:18px 22px;font-weight:600;color:#fff;list-style:none;display:flex;align-items:center;gap:14px;transition:background .25s;font-size:1.05rem}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:rgba(255,143,199,.07)}
+.exp summary .pl{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:1.2rem;transition:transform .3s}
+.exp[open] summary .pl{transform:rotate(45deg)}
+.exp summary .meta{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px}
+.exp .inner{padding:2px 22px 22px;color:var(--text-soft)}
+.exp .inner h5{color:var(--teal);font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+.exp .inner p{margin-bottom:12px;font-size:1.04rem;line-height:1.75}
+.exp .inner p b{color:#fff}
+.exp .inner ul{list-style:none;margin:6px 0 10px}
+.exp .inner ul li{position:relative;padding-left:22px;margin-bottom:9px;font-size:1rem}
+.exp .inner ul li::before{content:"✦";position:absolute;left:0;color:var(--pink);font-size:.8rem}
+
+/* mantra / quote boxes */
+.mantra{text-align:center;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:18px;padding:26px;margin:24px 0}
+.mantra .tag{font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.mantra .txt{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:#fff}
+.feel{background:linear-gradient(120deg,rgba(155,109,255,.14),rgba(90,215,208,.1));border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px 0;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;line-height:1.5;color:#f0e8ff}
+
+/* chips / tags */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.chips .c{font-size:.85rem;padding:7px 15px;border-radius:999px;background:rgba(255,143,199,.08);border:1px solid var(--biz-line);color:var(--text-soft)}
+
+/* cardgrid */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:22px 0}
+.minicard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .3s,border-color .3s}
+.minicard:hover{transform:translateY(-5px);border-color:var(--pink)}
+.minicard .ix{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.minicard .nm{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;margin:6px 0 6px}
+.minicard .ds{font-size:.92rem;color:var(--text-soft)}
+
+/* before/after + swap */
+.ba,.swap{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:22px 0;max-width:900px}
+.ba .h,.swap .h{padding:13px 18px;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.ba .h.b{background:rgba(155,109,255,.16);color:var(--violet)}
+.ba .h.a{background:linear-gradient(120deg,rgba(255,143,199,.2),rgba(90,215,208,.16));color:var(--pink)}
+.swap .h.i{background:rgba(155,109,255,.16);color:var(--violet)}
+.swap .h.s{background:linear-gradient(120deg,rgba(255,216,155,.18),rgba(255,143,199,.16));color:var(--gold)}
+.ba .c,.swap .c{padding:13px 18px;font-size:.95rem;color:var(--text-soft);border-top:1px solid var(--line)}
+.ba .c.left,.swap .c.left{border-right:1px solid var(--line)}
+.swap .c.say{font-style:italic;color:#f2ebff}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:10px;margin:22px 0;max-width:880px}
+.fstep{background:rgba(33,26,71,.5);border:1px solid var(--line);border-left:3px solid;border-image:var(--grad) 1;border-radius:0 14px 14px 0;padding:16px 20px}
+.fstep .l{font-weight:700;color:#fff;font-size:.98rem;margin-bottom:3px}
+.fstep .d{font-style:italic;color:var(--text-soft);font-size:.92rem}
+
+/* revenue */
+.rev{background:rgba(33,26,71,.5);border:1px solid var(--biz-line);border-radius:16px;padding:22px 26px;margin:16px 0;max-width:760px}
+.rev .rt{font-family:'Fraunces',serif;font-size:1.2rem;color:#fff;margin-bottom:12px}
+.rev .line{color:var(--text-soft);margin-bottom:7px;font-size:.98rem;display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:7px}
+.rev .line span:last-child{color:#fff;white-space:nowrap}
+.rev .total{color:#fff;font-weight:700;margin-top:10px;font-size:1.1rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* formula */
+.formula{margin:18px 0;max-width:880px}
+.formula .step{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.formula .step:last-child{border-bottom:none}
+.formula .lab{display:inline-block;font-weight:700;letter-spacing:.1em;color:var(--violet);font-size:.78rem;margin-bottom:6px}
+.formula .ex{font-style:italic;color:var(--gold)}
+
+/* prompt */
+.prompt{background:rgba(28,22,64,.5);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;max-width:880px}
+.prompt .pt{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px}
+.prompt .ptext{font-style:italic;color:#f0e8ff;background:rgba(155,109,255,.08);border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:1rem;line-height:1.55}
+.prompt button{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:9px 20px;border-radius:999px;cursor:pointer;transition:transform .25s}
+.prompt button:hover{transform:translateY(-2px)}
+.prompt button.copied{background:var(--teal)}
+
+/* whole chart numbered */
+.bignum{display:flex;gap:22px;margin:28px 0;align-items:flex-start}
+.bignum .n{font-family:'Fraunces',serif;font-size:2.4rem;line-height:1;color:transparent;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;flex:0 0 auto;opacity:.8}
+.bignum .bd h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;color:#fff;margin-bottom:8px}
+.bignum .bd p{color:var(--text-soft);font-size:1rem}
+
+/* CTA + footer */
+.cta{text-align:center;margin:50px 0 10px;padding:50px 30px;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:24px}
+.cta h3{font-family:'Fraunces',serif;font-weight:300;font-size:2.3rem;margin-bottom:12px}
+.cta p{color:var(--text-soft);max-width:560px;margin:0 auto 26px}
+.cta a{display:inline-block;font-weight:600;color:#1a1330;background:var(--grad);padding:15px 36px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.cta a:hover{transform:translateY(-3px)}
+footer{text-align:center;padding:36px 24px 10px;color:var(--muted);font-size:.84rem}
+footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+
+/* bodygraph block */
+.bg-wrap{display:flex;flex-wrap:wrap;gap:30px;align-items:center;margin:26px 0;
+  background:rgba(28,22,64,.4);border:1px solid var(--line);border-radius:20px;padding:26px 30px}
+.bg-svg{flex:0 0 auto}
+.bg-legend{font-size:.92rem;color:var(--text-soft);max-width:340px;flex:1 1 240px}
+.bg-legend h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.25rem;color:#fff;margin-bottom:12px}
+.bg-legend .row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.bg-legend .sw{width:16px;height:16px;border-radius:5px;flex:0 0 auto;margin-top:3px}
+.bg-legend .sw.def{background:var(--grad)}
+.bg-legend .sw.undef{background:transparent;border:1.5px solid var(--pink)}
+.bg-legend .row b{color:#fff;font-weight:600}
+.bg-legend .note{margin-top:6px;font-size:.8rem;color:var(--muted)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+  .shell{flex-direction:column}
+  .sidebar{display:none}
+  .mobilebar{display:block;position:sticky;top:0;z-index:60;background:rgba(16,11,33,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .mobilebar .mbrand{display:flex;align-items:center;gap:10px;padding:12px 18px 6px}
+  .mobilebar .mbrand .logo{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .mobilebar .mbrand .t{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#fff}
+  .mobilebar .mwho{font-family:'Fraunces',serif;font-size:1rem;line-height:1.4;color:#fff;padding:2px 18px 10px}
+  .mobilebar .mwho b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mtabs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtab{flex:0 0 auto;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:500;color:var(--text-soft);background:rgba(255,143,199,.06);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .25s}
+  .mtab.active{background:var(--grad);color:#1a1330;font-weight:600;border-color:transparent}
+  /* hide the in-content identity bar on mobile (shown in mobilebar instead) */
+  .idbar{display:none}
+  .panel{padding:30px 22px 20px}
+  .duo{grid-template-columns:1fr}
+  .ba,.swap{grid-template-columns:1fr}
+  .ba .c.left,.swap .c.left{border-right:none}
+  .bg-wrap{padding:20px}
+  /* page sub-tabs become a dropdown on mobile */
+  .subtabs{display:none}
+  .subnav-select{display:block}
+}
+@media(max-width:560px){
+  .panel h2.title{font-size:1.9rem}
+  .banner p{font-size:1.1rem}
+}
+/* sub-tab dropdown (mobile only) */
+.subnav-select{display:none;position:relative;margin:8px 0 24px;max-width:100%}
+.subnav-select select{
+  -webkit-appearance:none;appearance:none;width:100%;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;
+  color:#1a1330;background:var(--grad);border:none;
+  padding:14px 44px 14px 18px;border-radius:14px;cursor:pointer;
+  box-shadow:0 8px 22px -10px rgba(155,109,255,.6)}
+.subnav-select::after{content:"▾";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#1a1330;font-size:1.1rem;pointer-events:none;font-weight:700}
+.subnav-select select option{background:#fff;color:#1a1326}
+.toTop{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--grad);border:none;color:#1a1330;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:70;box-shadow:0 10px 26px -10px rgba(255,143,199,.7)}
+.toTop.show{opacity:1;pointer-events:auto}.toTop:hover{transform:translateY(-4px)}
+/* ===== HOME / LANDING SCREEN ===== */
+/* layout only applies when active; default .panel{display:none} still hides it otherwise */
+.panel.home.active{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px}
+.home .home-mark{width:74px;height:74px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 18px 40px -14px rgba(155,109,255,.6);margin-bottom:30px}
+.home .home-welcome{font-size:.82rem;letter-spacing:.34em;text-transform:uppercase;color:#8a3fb0;font-weight:700;margin-bottom:18px}
+.home h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.015em;color:#1a1326;margin-bottom:6px;max-width:16ch}
+.home h1 em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.home .home-sub{font-family:'Fraunces',serif;font-size:clamp(1.15rem,2.6vw,1.5rem);color:#3a2d4e;margin:14px 0 6px;font-style:italic}
+.home .home-type{display:inline-flex;align-items:center;gap:9px;margin:22px 0 4px;padding:10px 20px;border-radius:999px;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);font-size:1rem;font-weight:600;color:#5a3a82}
+.home .home-line{font-size:1.1rem;line-height:1.7;color:#2a2236;max-width:540px;margin:18px auto 4px}
+.home .home-start{margin-top:36px;display:inline-flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.04em;color:#1a1330;background:var(--grad);border:none;padding:18px 44px;border-radius:999px;cursor:pointer;box-shadow:0 16px 36px -12px rgba(155,109,255,.7);transition:transform .25s,box-shadow .25s}
+.home .home-start:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(155,109,255,.8)}
+.home .home-hint{margin-top:18px;font-size:.9rem;color:#6b5a82}
+.home .home-hint b{color:#8a3fb0}
+@media(max-width:980px){
+  .panel.home.active{min-height:calc(100vh - 220px);padding:48px 26px}
+  .home .home-mark{width:60px;height:60px;font-size:1.6rem;margin-bottom:22px}
+}
+
+/* ============================================================
+   LIGHT READING THEME — main content area only
+   White → light-purple gradient panels with black text.
+   Sidebar + idbar stay dark for contrast.
+   ============================================================ */
+.content{background:linear-gradient(160deg,#ffffff 0%,#f7f3ff 38%,#efe7fb 100%)}
+.panel{color:#1a1326}
+/* headings */
+.panel .eyebrow2{color:#8a3fb0}
+.panel h2.title{color:#1a1326}
+.panel h2.title em{background:linear-gradient(110deg,#b3479a,#7a4fd0 55%,#2f8f88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{color:#241b33;opacity:1}
+.panel h3.sec{color:#241032}
+.panel h4.sub{color:#1f8a82}
+/* body copy */
+.panel p.body{color:#2a2236}
+.panel p.body b{color:#000}
+.panel em.i{color:#1a1326}
+/* spark + step bullets */
+.panel ul.spark li{color:#2a2236}
+.panel ul.spark li b{color:#000}
+.panel ul.spark li::before{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel ol.steps li{color:#2a2236}
+.panel ol.steps li b{color:#000}
+.panel ol.steps li::before{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+/* banner pull-quote */
+.panel .banner{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(90,215,208,.1));border-radius:0 16px 16px 0}
+.panel .banner p{color:#241032}
+/* big cards */
+.panel .bigcard{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.18);box-shadow:0 8px 24px -16px rgba(80,40,120,.4)}
+.panel .bigcard h3{color:#241032}
+.panel .bigcard p{color:#2a2236}
+/* biz callout */
+.panel .bizbox{background:radial-gradient(ellipse at top left,rgba(179,71,154,.1),rgba(122,79,208,.05) 60%),rgba(255,255,255,.72);border-color:rgba(179,71,154,.32)}
+.panel .bizbox .tag{color:#b3479a}
+.panel .bizbox p{color:#2a2236}
+.panel .bizbox p b{color:#000}
+/* practice list */
+.panel .practice{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.16)}
+.panel .practice li{color:#2a2236;border-bottom-color:rgba(40,20,60,.1)}
+.panel .practice li b{color:#000}
+.panel .practice .tag{color:#9a6b00}
+.panel .practice.stop .tag{color:#b3479a}
+/* expandables */
+.panel .exp{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.18)}
+.panel .exp summary{color:#1a1326}
+.panel .exp summary:hover{background:rgba(179,71,154,.06)}
+.panel .exp summary .pl{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+.panel .exp summary .meta{color:#6b5a82}
+.panel .exp .inner{color:#2a2236}
+.panel .exp .inner h5{color:#1f8a82}
+.panel .exp .inner p{color:#2a2236}
+.panel .exp .inner p b{color:#000}
+.panel .exp .inner ul li{color:#2a2236}
+.panel .exp .inner ul li::before{color:#b3479a}
+/* mantra / feel boxes */
+.panel .mantra{background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border-color:rgba(179,71,154,.3)}
+.panel .mantra .tag{color:#9a6b00}
+.panel .mantra .txt{color:#241032}
+.panel .feel{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border-color:rgba(138,63,176,.2);color:#241032}
+/* chips */
+.panel .chips .c{background:rgba(179,71,154,.08);border-color:rgba(179,71,154,.3);color:#2a2236}
+/* mini cards */
+.panel .minicard{background:rgba(255,255,255,.72);border-color:rgba(138,63,176,.18)}
+.panel .minicard:hover{border-color:#b3479a}
+.panel .minicard .ix{color:#1f8a82}
+.panel .minicard .nm{color:#241032}
+.panel .minicard .ds{color:#2a2236}
+/* before/after + swap tables */
+.panel .ba,.panel .swap{border-color:rgba(138,63,176,.22)}
+.panel .ba .h.b,.panel .swap .h.i{background:rgba(122,79,208,.14);color:#6a3fc0}
+.panel .ba .h.a{background:linear-gradient(120deg,rgba(179,71,154,.16),rgba(90,215,208,.14));color:#b3479a}
+.panel .swap .h.s{background:linear-gradient(120deg,rgba(255,200,90,.2),rgba(179,71,154,.14));color:#9a6b00}
+.panel .ba .c,.panel .swap .c{color:#2a2236;border-top-color:rgba(138,63,176,.16)}
+.panel .ba .c.left,.panel .swap .c.left{border-right-color:rgba(138,63,176,.16)}
+.panel .swap .c.say{color:#1a1326}
+/* revenue cards */
+.panel .rev{background:rgba(255,255,255,.7);border-color:rgba(179,71,154,.3)}
+.panel .rev .rt{color:#241032}
+.panel .rev .line{color:#2a2236;border-bottom-color:rgba(40,20,60,.12)}
+.panel .rev .line span:last-child{color:#000}
+.panel .rev .total{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* formula */
+.panel .formula .step{border-bottom-color:rgba(40,20,60,.1)}
+.panel .formula .lab{color:#6a3fc0}
+.panel .formula .ex{color:#9a6b00}
+/* prompt box */
+.panel .prompt{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.2)}
+.panel .prompt .pt{color:#1f8a82}
+.panel .prompt .ptext{background:rgba(122,79,208,.08);color:#241032}
+/* CTA + footer */
+.panel .cta{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(122,79,208,.08));border-color:rgba(179,71,154,.3)}
+.panel .cta h3{color:#241032}
+.panel .cta p{color:#2a2236}
+.panel footer{color:#6b5a82}
+/* sub-tabs on light bg */
+.panel .subtabs{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.2)}
+.panel .subtab{color:#4a3a5e}
+.panel .subtab:hover{color:#1a1326}
+.panel .subtab.active{color:#fff}
+/* tab instruction hint */
+.tabhint{display:flex;align-items:center;gap:9px;margin:18px 0 4px;font-size:.95rem;font-weight:600;color:#8a3fb0}
+.tabhint .ar{font-size:1.1rem;line-height:1}
+@media(max-width:980px){
+  .content{background:linear-gradient(170deg,#ffffff 0%,#f5f0ff 45%,#ece3fa 100%)}
+}
+/* ===== PRACTICE CARDS (6-card grid) ===== */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.pcard{background:rgba(255,255,255,.66);border:1px solid rgba(138,63,176,.18);border-radius:20px;padding:26px 26px 24px;box-shadow:0 8px 24px -18px rgba(80,40,120,.4);transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(179,71,154,.45)}
+.pcard .plabel{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#8a3fb0;margin-bottom:10px}
+.pcard .ptitle{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#1a1326;margin-bottom:14px;line-height:1.15}
+.pcard ul{list-style:none;margin:0;padding:0}
+.pcard li{position:relative;padding-left:20px;margin-bottom:13px;color:#3a3150;font-size:1rem;line-height:1.6}
+.pcard li:last-child{margin-bottom:0}
+.pcard li::before{content:"·";position:absolute;left:4px;top:-2px;color:#b3479a;font-weight:700;font-size:1.3rem}
+.pcard li b{color:#1a1326;font-weight:600}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pgrid{grid-template-columns:1fr}}
+/* ===== EFT TAPPING SECTION ===== */
+.eft-intro{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border:1px solid rgba(138,63,176,.22);border-radius:18px;padding:24px 28px;margin:22px 0;max-width:1010px}
+.eft-intro p{color:#2a2236;font-size:1.04rem;line-height:1.75;margin:0 0 10px}
+.eft-intro p:last-child{margin:0}
+.eft-intro b{color:#1a1326}
+.eft-points{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;max-width:1010px}
+.eft-points .pt{font-size:.82rem;font-weight:600;color:#5a3a82;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);border-radius:999px;padding:7px 14px}
+.eft-box{border:1px solid rgba(138,63,176,.18);border-radius:16px;margin:10px 0 6px;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.eft-row{display:flex;gap:16px;padding:13px 22px;border-bottom:1px solid rgba(138,63,176,.1)}
+.eft-row:last-child{border-bottom:none}
+.eft-row .ename{flex:0 0 120px;font-family:'Fraunces',serif;font-size:1rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;line-height:1.5}
+.eft-row .eline{flex:1;color:#2a2236;font-size:1.02rem;line-height:1.6;font-style:italic}
+.eft-setup{border:1px solid rgba(179,71,154,.3);border-radius:16px;margin:10px 0 6px;padding:18px 22px;background:linear-gradient(120deg,rgba(179,71,154,.08),rgba(122,79,208,.05));max-width:1010px}
+.eft-setup .ename{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;display:block;margin-bottom:6px}
+.eft-setup .eline{color:#2a2236;font-size:1.04rem;line-height:1.7;font-style:italic}
+.eft-round{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#1f8a82;margin:24px 0 4px}
+@media(max-width:560px){.eft-row{flex-direction:column;gap:2px}.eft-row .ename{flex:none}}
+/* ===== AI PROMPT CARDS ===== */
+.promptcard{border:1px solid rgba(138,63,176,.2);border-radius:16px;margin:14px 0;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.promptcard .pchead{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid rgba(138,63,176,.12)}
+.promptcard .pccat{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#1f8a82}
+.promptcard .pcname{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.promptcard .pctext{padding:16px 20px;color:#2a2236;font-size:1.02rem;line-height:1.7;font-style:italic}
+.promptcard .pcfoot{padding:0 20px 16px}
+.promptcard .pccopy{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:8px 18px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.promptcard .pccopy:hover{transform:translateY(-2px)}
+.promptcard .pccopy.copied{background:#2bb3ab;color:#fff}
+/* ===== SIGNATURE PROGRAM PRICING ===== */
+.priceblock{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:16px 0 4px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border:1px solid rgba(179,71,154,.28)}
+.priceblock .plab{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9a6b00;width:100%;margin-bottom:2px}
+.priceblock .pamt{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.priceblock .pnote{font-size:.92rem;color:#5a4a6e}
+</style>
+</head>
+<body>
+<div class="cosmos"></div>
+<div class="stars" id="stars"></div>
+<div class="grid-overlay"></div>
+
+<!-- MOBILE TOP BAR -->
+<div class="mobilebar">
+  <div class="mbrand" id="mbrandHome" style="cursor:pointer"><div class="logo">✦</div><div class="t">Jeannine's Blueprint</div></div>
+  <div class="mwho">Jeannine, you're a <b>Generator 6/2</b>, Sacral Authority, Left Angle Cross of Incarnation 2 ✦</div>
+  <div class="mtabs" id="mtabs"></div>
+</div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand" id="brandHome"><div class="logo">✦</div><div class="bt">Jeannine's <span>Blueprint</span></div></div>
+    <div class="side-name">Jeannine</div>
+    <div class="side-sub">Human Design Business Blueprint</div>
+    <nav><ul class="navlist" id="navlist"></ul></nav>
+    <a class="side-cta" href="https://empathicways.com" target="_blank" rel="noopener">Empathic Ways ✦</a>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="idbar">
+      <div class="who">Jeannine, you're a <b>Generator 6/2</b>, Sacral Authority, Left Angle Cross of Incarnation 2 ✦</div>
+    </div>
+    <main class="panels" id="panels"></main>
+  </div>
+</div>
+
+<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* starfield */
+(function(){const c=document.getElementById('stars');const n=window.innerWidth<700?50:120;
+for(let i=0;i<n;i++){const s=document.createElement('div');s.className='star';const z=Math.random()*2.1+.5;
+s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+s.style.setProperty('--d',(Math.random()*4+2.5)+'s');s.style.animationDelay=(Math.random()*5)+'s';
+if(Math.random()>.7)s.style.background=Math.random()>.5?'#ff8fc7':'#5ad7d0';c.appendChild(s);}})();
+
+/* ===== BODYGRAPH GENERATOR ===== */
+function bodygraph(highlight,w,h){
+  const defined=["head","ajna","throat","g","sacral","root"]; /* REPLACE: list the client's DEFINED centres exactly. Valid ids: head, ajna, throat, g, will (heart/ego), sacral, spleen, solar (solar plexus), root. The bodygraph colours these; all others render as open. */
+  const hi=new Set(highlight||[]);
+  w=w||220;h=h||348;
+  const cx=120;
+  const C={
+    head:{type:"tri-up",x:cx,y:26,w:50,h:32},
+    ajna:{type:"tri-dn",x:cx,y:72,w:50,h:32},
+    throat:{type:"rect",x:cx,y:126,w:46,h:38},
+    g:{type:"diam",x:cx,y:196,w:54,h:54},
+    will:{type:"tri-rt",x:172,y:188,w:30,h:34},
+    sacral:{type:"rect",x:cx,y:266,w:46,h:38},
+    spleen:{type:"tri-lf",x:50,y:262,w:34,h:46},
+    solar:{type:"tri-rt2",x:190,y:262,w:34,h:46},
+    root:{type:"rect",x:cx,y:330,w:50,h:38}
+  };
+  const A={head:[cx,42],ajna:[cx,56],throat:[cx,107],g:[cx,170],will:[157,188],
+    sacral:[cx,247],spleen:[67,262],solar:[173,262],root:[cx,311]};
+  function shape(c,k){
+    const isDef=defined.includes(k),isHi=hi.has(k);
+    let fill,stroke,sw;
+    if(isDef){fill=isHi?"url(#bgHot)":"url(#bgGrad)";stroke="none";sw=0;}
+    else{fill="rgba(255,255,255,0.02)";stroke=isHi?"#ff8fc7":"rgba(255,180,225,0.42)";sw=isHi?3:2;}
+    const op=isHi?1:(isDef?0.9:1);
+    const x=c.x,y=c.y,ww=c.w,hh=c.h;let el="";
+    if(c.type==="tri-up")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y+hh/2} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-dn")el=`<polygon points="${x},${y+hh/2} ${x+ww/2},${y-hh/2} ${x-ww/2},${y-hh/2}"`;
+    else if(c.type==="diam")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y} ${x},${y+hh/2} ${x-ww/2},${y}"`;
+    else if(c.type==="tri-rt"||c.type==="tri-rt2")el=`<polygon points="${x-ww/2},${y-hh/2} ${x+ww/2},${y} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-lf")el=`<polygon points="${x+ww/2},${y-hh/2} ${x-ww/2},${y} ${x+ww/2},${y+hh/2}"`;
+    else el=`<rect x="${x-ww/2}" y="${y-hh/2}" width="${ww}" height="${hh}" rx="5"`;
+    return `${el} fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>`;
+  }
+  const lines=[["head","ajna"],["ajna","throat"],["throat","g"],["throat","will"],["throat","solar"],
+    ["g","sacral"],["g","spleen"],["will","g"],["sacral","root"],["sacral","spleen"],["sacral","solar"],["spleen","root"],["solar","root"]];
+  let chan="";lines.forEach(p=>{const a=A[p[0]],b=A[p[1]];chan+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>`;});
+  let shapes="";Object.keys(C).forEach(k=>shapes+=shape(C[k],k));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 240 380" xmlns="http://www.w3.org/2000/svg" aria-label="Body​graph">
+   <defs>
+     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc7"/><stop offset="0.5" stop-color="#9b6dff"/><stop offset="1" stop-color="#5ad7d0"/></linearGradient>
+     <linearGradient id="bgHot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd89b"/><stop offset="0.5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ff6fb0"/></linearGradient>
+   </defs>${chan}${shapes}</svg>`;
+}
+function bgBlock(highlight,legendHtml){
+  return `<div class="bg-wrap"><div class="bg-svg">${bodygraph(highlight)}</div><div class="bg-legend">${legendHtml}</div></div>`;
+}
+
+const CONTENT={};
+</script>
+<script>
+/* 00 HOME / LANDING */
+CONTENT.home=`
+<div class="home-mark">✦</div>
+<div class="home-welcome">Welcome, Jeannine</div>
+<h1>This is your <em>Business Alignment Blueprint</em></h1>
+<div class="home-type">✦ You are a 6/2 Generator</div>
+<p class="home-line">This is not a generic business plan. It is a map of how you are actually wired, and what that means for the practice you are quietly building alongside everything else. The work your clients already call life-changing? There is a reason it lands. Let's name it. 🦋</p>
+<button class="home-start" id="homeStartBtn">Start Here →</button>
+<div class="home-hint">Or jump to any section from the menu. Tap <b>Jeannine's Blueprint</b> anytime to come back here.</div>
+`;
+</script>
+<script>
+/* 01 START HERE */
+CONTENT.start=`
+<div class="eyebrow2">Start Here ✦</div>
+<h2 class="title">What Is Human Design <em>(And Why It Changes How You Do Business)</em></h2>
+<p class="intro">This is not a generic plan, and it is not a Human Design report that hands you back things you already know about yourself. It is built for the actual business you described in your intake: Empathic Ways, your Reiki, RTT, hypnotherapy, and NLP practice, running alongside the full-time business you already have. 🌱</p>
+<div class="banner"><p>"You are not scattered. You are layered. And the clients who need you, the ones carrying things no one else can quite reach, they feel the difference."</p></div>
+<p class="body">Human Design is a map of how you are wired, calculated from your birth data. It is not a personality quiz and it is not a horoscope. Think of it as a blueprint for how your energy actually operates, where it is consistent, where it is sensitive, and how you are built to make good decisions.</p>
+<p class="body">Here is the thing about most business advice: it was built for one kind of person, usually a loud, push-hard, post-every-day kind of person. When you follow a strategy that was not made for your wiring, it feels exhausting and you start to think something is wrong with you. There is not. The strategy just was not yours.</p>
+<p class="body">You told me your biggest struggle is believing you can do it. You wrote "imposter syndrome." You said the first thought you had when your website went live was "OH NO WHAT IF SOMEONE CALLS ME?" That is not a discipline problem or a confidence flaw to fix with willpower. A lot of it is design, an open Spleen amplifying fear and an open Will running an old "prove it" program. We will get to all of it. The point is: the gap between the practitioner your clients describe and the one who panics when someone books is not a character defect. It is a wiring story, and wiring stories can be read.</p>
+<p class="body">So this blueprint throws out the generic playbook. Everything in here is pulled from your chart, your intake, your real testimonials, and the work you are already doing. Read it as a map of who you already are, not a list of things to become. 💫</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>You are a Generator, which means your whole business runs on one thing: <b>responding to work that genuinely lights you up.</b> Not the work you think you should offer. Not the most marketable thing. The work that makes your gut say yes before your head can argue. Build around that, and the energy renews itself. Build against it, and you burn out trying to prove you belong.</p>
+</div>
+<div class="practice">
+  <div class="tag">✨ In Practice</div>
+  <ul>
+    <li><b>Lead with your gut, not your head.</b> Your Sacral Authority answers before your mind starts listing reasons you are "not qualified." Learn to feel that instant yes and trust it as your first filter.</li>
+    <li><b>Build offers around your most alive sessions.</b> The RTT and hypnotherapy work that leaves people saying the darkness behind them has lifted, that is where your design most fully expresses. Start there, not with everything you are capable of.</li>
+    <li><b>Come back here when the noise gets loud.</b> When the panic rises or the imposter voice gets going, this blueprint is your anchor. That is what it is for.</li>
+  </ul>
+</div>
+`;
+
+/* 02 WELCOME */
+CONTENT.welcome=`
+<div class="eyebrow2">Welcome to Your Blueprint ✦</div>
+<h2 class="title">A Letter <em>To You</em></h2>
+<div class="banner"><p>"That gap, between the practitioner your clients describe and the one who panics when someone actually shows up, is what this whole blueprint is designed to close."</p></div>
+<p class="body">Jeannine, you have been helping people your entire life. Not because it was a career path you picked off a list, but because the calling was there from the start: in the way you protected the bullied kids, in the dream at 15 to help people in crisis, in the Peace Corps aspiration at 18. You ran away at 16, dropped out after 9th grade, raised two boys on your own, and still found your way. You built a successful barber business over 37 years. Then you discovered Reiki in 2016, and it changed you so deeply you went all the way to Karuna and became a Medical Reiki Master. Then RTT. Then hypnotherapy through Mike Mandel. Then NLP. That arc is not backstory. It is your credibility. 🌿</p>
+<p class="body">Here is what I noticed in your intake. You mentioned, almost as an aside, that you have a full-time business on the side and you are building this healing practice alongside it. That "side" thing is the main event of this whole document. You are not starting from zero, you are building next to something already established, and that changes the strategy in real ways. We are going to honor that, not pretend it away.</p>
+<p class="body">And your clients? They do not describe sessions. They describe change. Will said your "competence and guidance and confidence played a huge part in this." One client said "the darkness that was behind me has stayed lifted." Vicki went from "woe is me" to purging her house and rebuilding her life in a 21-day RTT process. Elaine said you helped her see "a different path that truly resonates." One client recited your hypnosis tape during a PET scan and came out feeling refreshed. Read those again. Every single one points at the same thing: you reach the layer nobody else reached.</p>
+<p class="body">And yet you wrote "imposter syndrome." You said your biggest struggle is believing you can do it. So here is the gap you are standing in: you want consistent income from a real practice, doing the work that lights you up, and the thing in the way is not skill or proof, it is letting yourself claim what your clients have already confirmed. For a Generator, that is not a willpower problem. It is a wiring story. This whole blueprint is the how. 💫</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>The vision you described, a real practice that earns alongside your existing work, built on the sessions that make you come alive, is a near-perfect picture of a Generator business running correctly. <b>The gap is not effort. You have never lacked effort. The gap is clarity and permission: getting clear on exactly who you serve, and giving yourself permission to charge what your depth is worth.</b></p>
+</div>
+<h3 class="sec">What This Blueprint Does 🔍</h3>
+<ul class="spark">
+<li>Decodes your <b>Generator energy, Sacral Authority, Responding strategy, and 6/2 profile</b> so your business is built on how you actually work, attract, decide, and protect your energy.</li>
+<li>Cracks open your <b>Incarnation Cross</b> as a soul-level business contract, running straight through your real offers.</li>
+<li>Explains your three <b>open centres</b>, and why they are the reason you read clients so accurately before they have finished talking.</li>
+<li>Names exactly <b>who you are built to serve</b>, and why your depth is the thing that person cannot find anywhere else.</li>
+<li>Gives you specific <b>low-ticket offers, signature program structures, funnel maps, and pricing</b> designed for your design, not someone else's.</li>
+<li>Maps a real path to consistent income, built <b>alongside your existing business</b>, without the parts that drain you.</li>
+</ul>
+<h3 class="sec">What This Is NOT</h3>
+<p class="body">This is not generic advice that could apply to anyone. It is not a surface-level Human Design reading with no practical use. It is not a magic button or a done-for-you business, because the actual work, the seeing and the safety and the healing, only you can do that part. What this document does is make sure every drop of energy you spend goes exactly where your design pays you back.</p>
+<h3 class="sec">Your Anchor Statements 🧭</h3>
+<p class="body">Come back to these when the noise gets loud. Each one is written for your design and your situation.</p>
+<div class="practice">
+  <div class="tag">🧭 When the Noise Gets Loud</div>
+  <ul>
+    <li><b>When the imposter syndrome says you are not qualified to charge what your work is worth.</b> Your clients have already told you what your work does. Will said it. Vicki said it. Elaine said it. The one with the PET scan said it. Believe them, not the voice.</li>
+    <li><b>When someone calls or books and the old panic rises.</b> That is open Spleen fear amplification, not a message from reality. Your Sacral says yes or no. Check the gut, not the panic.</li>
+    <li><b>When you feel like you should have the whole session mapped out before you start.</b> Your 43/23 channel brings the insight in real time. Trust the flash of knowing in the room. The structure emerges from your response. That is not chaos, that is your design working.</li>
+    <li><b>When the other business eats the week and Empathic Ways gets pushed to the margins.</b> Ten focused hours a week, built consistently, compounds. You are building an asset that runs alongside your existing work, not instead of it.</li>
+    <li><b>When you wonder if people will actually pay premium prices for what you do.</b> You are not selling an hour. You are selling a shift Vicki described as still working months later. Price it like that.</li>
+    <li><b>When you see another practitioner with a polished brand and a full calendar and feel behind.</b> You are not behind. You are in your third phase, building something that carries the authority of your whole arc. That is a different kind of time.</li>
+    <li><b>When a slow week tempts you to slash prices or launch something half-built.</b> Slow weeks are information, not strategy. Do not make pricing or offer decisions from the low. Rest, restore, return when your gut has something real to respond to.</li>
+    <li><b>When you wonder whether to share your personal story publicly.</b> Your arc is your most magnetic differentiator. The woman who rebuilt from 16 and found Reiki at her lowest point is not oversharing, she is showing her people why they can trust her.</li>
+  </ul>
+</div>
+<div class="feel">Let's begin. ✦</div>
+`;
+</script>
+<script>
+/* 03 YOUR DESIGN */
+CONTENT.design=`
+<div class="eyebrow2">Your Human Design for Business ✦</div>
+<h2 class="title">How You're <em>Wired to Work</em></h2>
+<p class="intro">You are a Generator with a 6/2 profile and Sacral Authority. Read it one tab at a time: Energy Type, then Strategy, then Authority, then Profile. Each one is a different piece of how you are built to run a business. 🔥</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below to read that part</div>
+<div class="subtabs" data-group="design">
+  <button class="subtab active" data-sub="d-energy">✦ Energy Type</button>
+  <button class="subtab" data-sub="d-strategy">◆ Strategy</button>
+  <button class="subtab" data-sub="d-authority">★ Authority</button>
+  <button class="subtab" data-sub="d-profile">✧ Profile</button>
+</div>
+<div class="subnav-select" data-group="design"><select class="subnav-dd">
+  <option value="d-energy">✦ Energy Type</option>
+  <option value="d-strategy">◆ Strategy</option>
+  <option value="d-authority">★ Authority</option>
+  <option value="d-profile">✧ Profile</option>
+</select></div>
+
+<div class="subpanel active" id="sub-d-energy">
+  <h3 class="sec">Energy Type: Generator 🔥</h3>
+  <div class="banner"><p>"When you are in it, really in it, doing work that calls something forward in you, you can go for hours. You lose track of time. You come alive. That is not a coincidence. That is design."</p></div>
+  <p class="body">Generators are built to work, not in the grind-until-you-break way, but in the lit-up-from-inside way that shows up when you are doing the thing that genuinely responds to you. You have a defined Sacral Centre, a renewable engine of life-force energy that recharges when you are doing work you love. About 70% of people are Generators, but that does not make you common. It makes you the backbone of how things actually get done.</p>
+  <p class="body">The flip side: when you do work that does not respond to you, the obligatory stuff, the forced launches, the clients you take on because you "should," the Sacral goes flat. You know that heaviness. The going-through-the-motions feeling. That flatness is not laziness, it is your body telling you the truth.</p>
+  <p class="body">Here is the piece that matters most for you specifically. Because you carry imposter syndrome, you have learned to distrust your own yes. You have spent years minimizing what comes naturally, because some old story told you it was not enough. So when the panic rises, you read it as a stop sign. It is not. The panic is fear. The Sacral response is truth. Learning to tell those two apart is the most important work your design is asking of you. 🦋</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Your business becomes sustainable when it is built around the work that makes your gut say yes. Not the most marketable offer, the most alive one. <b>You already know what that work is: the RTT and hypnotherapy sessions that leave people lighter for months. Build the business around that, not around everything you are capable of.</b></p></div>
+  <div class="practice stop"><div class="tag">⛔ What You Need to STOP Doing</div><ul>
+    <li><b>Waiting for the panic to pass before you show up.</b> The panic is not the signal. Your Sacral response is.</li>
+    <li><b>Saying yes to every request just because you technically can help.</b> Generator burnout comes from responding to what drains you, not what lights you up.</li>
+    <li><b>Over-explaining your credentials before anyone asks.</b> Clients feel your energy long before they audit your certifications.</li>
+    <li><b>Treating Empathic Ways as a hobby next to your other business.</b> Even part-time, it needs to be positioned as a real practice.</li>
+    <li><b>Perfecting your session structure before you start.</b> Your 6/2 profile builds through doing, not planning.</li>
+  </ul></div>
+  <div class="practice start"><div class="tag">✨ What You Need to START Doing</div><ul>
+    <li><b>Noticing your Sacral response.</b> The gut yes or gut no, used as your first filter before your mind talks you out of it.</li>
+    <li><b>Building offers around the sessions that make you come alive.</b> Your RTT and hypnotherapy work is where your design most fully expresses.</li>
+    <li><b>Treating your story as a business asset.</b> The road that brought you here is exactly what makes you credible to the people you serve.</li>
+    <li><b>Giving Empathic Ways the same commitment you give your main business.</b> Even ten focused hours a week builds something real.</li>
+    <li><b>Letting the session structure emerge from your response to the client.</b> Your 43/23 channel means breakthroughs arrive as flashes of knowing, not step-by-step plans.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-strategy">
+  <h3 class="sec">Strategy: To Respond ◆</h3>
+  <div class="banner"><p>"Your best clients will come through genuine connection and response, not cold outreach. That is not a limitation. That is your design creating the conditions for clients who are already resonant before they arrive."</p></div>
+  <p class="body">This is the most misunderstood part of your design, so let's be clear: responding does not mean sitting by the phone hoping it rings. It means that before you initiate, before you pitch, post, launch, or reach out, you wait for something in your world to spark a response in your gut. A client inquiry. A conversation that lights an idea. A message that lands in your inbox and something in you says yes. Then you move, from that real response.</p>
+  <p class="body">Standard business advice tells you to initiate constantly: post every day, cold-DM strangers, force the launch because the calendar says so. When you initiate from your head like that, the work feels heavy, the results are flat, and the Sacral drains. When you respond, the work flows, the client feels it, the session lands, and the results are what your testimonials describe. The difference is night and day, and it is built into you.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p><b>Your marketing job is not to chase. It is to be findable and to respond well.</b> Put out content that names what your people carry, make it easy for them to reach you, then let your gut lead from there. Referrals and genuine connection are your highest-converting channel, because that is your design at work.</p></div>
+  <div class="practice"><div class="tag">🌿 What This Looks Like in Real Life</div><ul>
+    <li>Someone reaches out about hypnotherapy and something in you says yes before you can talk yourself out of it. That is your strategy working. You book the session.</li>
+    <li>You see a comment from someone who feels stuck and cannot explain why, and something in you responds. You make one piece of content directly for that person. That is your strategy working.</li>
+    <li>Someone asks what you do and the description you have been avoiding suddenly pours out of you, effortless. Your body was waiting for the question. That is your Sacral responding.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-authority">
+  <h3 class="sec">Authority: Sacral ★</h3>
+  <div class="banner"><p>"Imposter syndrome lives in the mind. Sacral authority lives in the body. They are not the same voice. Learn to tell them apart, and follow the one in your gut."</p></div>
+  <p class="body">Your decision-making intelligence lives in your gut, not your head. Sacral Authority is one of the most immediate and reliable authorities in Human Design. When a question is put to you, an invitation, an opportunity, a new offer idea, your gut responds before your mind can intervene. It shows up as a physical thing: a warm expansion and a pull forward for yes, a flat heaviness for no. You already know this feeling. You have felt it when a session goes somewhere unexpectedly deep.</p>
+  <p class="body">A clear yes feels like energy rising, leaning in, an almost involuntary "mm-hm." A no feels like the energy drops, the body closes, a flat "mm-mm" with nothing behind it. The trick is that the response is fast and wordless, so it is easy to miss if you wait for your head to weigh in.</p>
+  <p class="body">And your head will weigh in, loudly. Especially after years in environments where logical justification was the currency. It asks "but am I qualified? what if they do not come? what if I do not know what to say?" while your Sacral already gave a clean yes. The work is to treat those questions as background noise, not the decision-maker. The instant yes in your body got there first, and it is the one that is true. 💫</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p><b>Run your business decisions through yes/no questions you can feel in your body, not pros-and-cons lists you argue in your head.</b> "Does this client feel right?" "Is this the offer I actually want to build?" Your gut answers first. The imposter voice answers second. Follow the first one.</p></div>
+  <div class="practice"><div class="tag">🎯 How to Use This in Business</div><ul>
+    <li>When a potential client reaches out, notice your gut response before you start analyzing whether you are "qualified." The Sacral already knows.</li>
+    <li>When an offer idea arrives, sit with the feeling of it for 24 hours before your mind takes it apart. If the gut yes is still there in the morning, trust it.</li>
+    <li>Use yes/no questions to access your gut clearly: "Does this client feel right for me?" "Is this the session structure that serves them?" Your body answers before your brain interrupts.</li>
+    <li>When a session goes unexpectedly deep and you feel that full-body aliveness, mark it. That is your Sacral confirming you are doing the work you were built for. Use that feeling as your anchor.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-profile">
+  <h3 class="sec">Profile: 6/2, the Role Model and the Hermit ✧</h3>
+  <div class="banner"><p>"You are already in your third phase. The Role Model role is not coming. It is now."</p></div>
+  <p class="body">Your profile is two numbers, and each is a line with its own job. The 6 is your conscious line, the part you know you are living. The 2 is unconscious, the energy running underneath your gifts that you do not always notice. Together they make a practitioner who is both deeply credible and intuitively brilliant.</p>
+  <h4 class="sub">Line 6, the Role Model (Conscious)</h4>
+  <p class="body">The 6th line moves through three phases. The first thirty years or so are experiment: trying, failing, learning the hard way. The middle stretch, roughly 30 to 50, is the rooftop: pulling back, observing, integrating what you have learned. The third phase, 50 onward, is coming back down to earth, grounded in real wisdom earned through lived experience, ready to be the living example of what is actually possible.</p>
+  <p class="body">You are in that third phase. Everything you have been through, dropping out, rebuilding, 37 years in business, the Reiki discovery, the healing you did on yourself, the certifications, the clients you have already changed, that is not your past. That is your qualification as a Role Model. The shadow shows up as staying on the roof: waiting to feel "ready enough," perfecting your process, hesitating before being seen. You said you struggle with session structure. That is not a disqualification. That is 6th line perfectionism keeping you up on the roof when your people are waiting for you to come down.</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>Waiting until you have a perfect session protocol before you take on clients.</li>
+    <li>Underselling your experience because you focus on what you do not know instead of the 37 years of deep human connection you carry.</li>
+    <li>Not sharing your story publicly because it feels "too personal," when it is actually your most powerful credibility asset.</li>
+    <li>Comparing yourself to practitioners who have been building online for years and feeling behind, when you are simply at the start of a different kind of visibility.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Trust that the 37 years are the structure. You do not need a perfect protocol, you need to trust your gut to respond to each client and your insight channel to bring what they need in the moment.</li>
+    <li>Share your arc. The woman who ran away at 16 and built something real is the most compelling thing about you, not your certifications.</li>
+    <li>Come back into the world as the Role Model. The observation phase is over. Let the wisdom land in real work.</li>
+    <li>Let your process be visible. A 6th line builds trust by showing how they navigate, not by having perfect answers. Document the real work.</li>
+  </ul></div></details>
+  <h4 class="sub">Line 2, the Hermit (Unconscious)</h4>
+  <p class="body">The 2nd line is your natural talent, the thing you do so effortlessly you do not even register it as a skill. Others see it though. Will described it exactly: "She seems to employ the technique that she thinks works best given what her clients need." He is naming your gift for intuitive attunement. You do not plan it. Your body reads the client and responds.</p>
+  <p class="body">The Hermit half means you genuinely need time alone to restore, real solitude, not just rest, unstructured time where you are not performing for anyone. Your gifts regenerate in that space, and when you are called back out by a real Sacral response, you are at your most potent. The shadow is not seeing your own gifts: you are so close to what you do naturally that it feels ordinary. It is not ordinary. The client who recited your tape during a PET scan and came out refreshed, that is your 2nd line talent at full capacity. 🦋</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>Downplaying your results because you cannot see why they are remarkable, you were just "doing what you do."</li>
+    <li>Not charging what your work is worth because you assume anyone could do it. They cannot.</li>
+    <li>Burning out from not protecting your solitude, the thing your 2nd line needs to come back at full capacity.</li>
+    <li>Waiting to be called out instead of positioning yourself clearly enough for people to find and call you.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Read your testimonials, not to reassure yourself, but to see your gifts the way your clients see them. Will, Vicki, Elaine, the PET scan client, they are describing your 2nd line talent. Believe them.</li>
+    <li>Protect your solitude. Your sessions are most powerful when you have had time to fully restore, especially alongside your other business.</li>
+    <li>Position yourself to be found. You are called out by others, but people need to be able to find you to call you. Clear positioning and a simple funnel make you findable.</li>
+    <li>Stop underselling. "Just what I do" is charging a hundred dollars an hour. What your clients describe is worth ten times that.</li>
+  </ul></div></details>
+  <div class="bizbox"><div class="tag">🤝 How the 6 and the 2 Team Up</div><p>The 6th line gives you lived authority. The 2nd line gives you effortless, intuitive gifts. Both, left unchecked, conspire toward staying invisible: the 6 waits to feel ready, the 2 waits to be called. <b>The breakthrough for both is the same: step into visibility, trust the wisdom your arc has built, and let your gut lead the moment an opportunity responds. You are already in your third phase. The role is not coming. It is now.</b></p></div>
+</div>
+`;
+</script>
+<script>
+/* 04 INCARNATION CROSS / SOUL PURPOSE */
+CONTENT.cross=`
+<div class="eyebrow2">Your Soul Purpose ✦</div>
+<h2 class="title">Your Incarnation <em>Cross</em> 👑</h2>
+<p class="intro">Your Incarnation Cross is your soul-level assignment, the deepest purpose your design is pointed at. Yours is the Left Angle Cross of Incarnation 2 (44/24 | 7/13), and it is a cross about translation: taking what you have lived through and bringing it forward as medicine for others walking similar terrain.</p>
+<div class="banner"><p>"You are not here to teach theory. You are here to carry testimony. You incarnate, again and again, to bring forward what you have lived as medicine for others."</p></div>
+<p class="body">This is why your work feels so native to you, and why clients feel something in your presence they cannot quite explain. The encounters you have had, the identities you rebuilt, the healing you did on yourself in order to show up for others, that is the cross speaking. Your business is simply the container that lets the right people find what you already carry. Open the gates below, then read what it means for your money. 💰</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below. Start with The Four Gates, then Money &amp; Purpose</div>
+<div class="subtabs" data-group="cross">
+  <button class="subtab active" data-sub="c-gates">✦ The Four Gates</button>
+  <button class="subtab" data-sub="c-money">💰 Money &amp; Purpose</button>
+</div>
+<div class="subnav-select" data-group="cross"><select class="subnav-dd">
+  <option value="c-gates">✦ The Four Gates</option>
+  <option value="c-money">💰 Money &amp; Purpose</option>
+</select></div>
+<div class="subpanel active" id="sub-c-gates">
+  <h3 class="sec">Your Soul's Business Contract</h3>
+  <details class="exp" open><summary>Gate 44, Alertness <span class="meta">Conscious Sun · pattern recognition</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 44 lives in your Spleen, the centre of intuition and instinctive pattern recognition. It is the ability to sense a pattern before it is consciously visible. You know when something is about to repeat. You recognize what a client is running before they have named it. In your RTT and hypnotherapy work, this is the gate that makes you uncanny: clients arrive and you sense what they are carrying before the intake is even done.</p><p><b>In business, Gate 44 means your best content names specific patterns, not generic advice.</b> "I keep seeing this in my clients who feel stuck" is Gate 44 speaking. Lead with pattern recognition and you demonstrate, before anyone has paid you, exactly what your sessions do.</p></div></details>
+  <details class="exp"><summary>Gate 24, Rationalization <span class="meta">Conscious Earth · the return</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 24 lives in your Ajna, the centre of mental processing. It is the energy of the mind returning to something again and again, circling it from new angles until the deeper truth surfaces. This is why your hypnosis recordings land the way they do: you have processed the layers yourself. You bring the client back to the thing they keep circling, going deeper with each return until something genuinely shifts.</p><p>In business, your most powerful content comes from the moment something finally clicks for you, when you find words for something you have known but never named. Share those breakthroughs. Your audience is circling the same things, and your insight becomes their way in.</p></div></details>
+  <details class="exp"><summary>Gate 7, the Role of the Self <span class="meta">Conscious / G-Centre · quiet leadership</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 7 lives in your G-Centre and carries natural leadership, not the loud front-of-room kind, but the kind people follow because they feel the coherence coming from within. You lead by being a living demonstration. Your clients follow not because you told them to, but because they can see in you what is possible on the other side of the work.</p><p>This gate reinforces your 6/2 Role Model profile exactly. You are not here to push or direct. You are here to show, and the showing is enough.</p></div></details>
+  <details class="exp"><summary>Gate 13, the Listener <span class="meta">Unconscious / G-Centre · keeper of secrets</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 13 also lives in your G-Centre and carries the energy of the keeper of secrets, the one people tell their most important things to. Gate 13 people create a quality of safety that is felt before it is explained. Your clients walk in and say things they have never said out loud. That is not an accident, that is Gate 13 building the container.</p><p><b>In business, this means your positioning should lead with the safety and non-judgment you create, as a frequency, not a technique.</b> Your testimonials are full of it: your "calm demeanor," your "gentle approach," the way you let people explore "without judgement."</p></div></details>
+</div>
+<div class="subpanel" id="sub-c-money">
+  <div class="bizbox"><div class="tag">💰 What This Means for Your Money</div>
+    <p><b>Your personal arc is your primary business asset.</b> Not your certifications, your story. The woman who rebuilt from the ground up, found Reiki at her lowest point, went all the way to Medical Reiki Master and then RTT and hypnotherapy, that arc is the proof. Lead with it. And <b>your Gate 44 pattern recognition lets you see what a client is carrying faster and more accurately than most practitioners can</b>, which is worth premium pricing, not an hourly rate.</p>
+    <p>Then there is the safety your Gate 13 creates, a rare quality in the healing space. Most practitioners can help. Far fewer create the container where the real thing actually surfaces. Position your practice around that depth and safety rather than your modalities, and you attract the clients who will pay premium and refer everyone they know. That is the path to the consistent income you said you want.</p>
+  </div>
+  <h3 class="sec">Your Business as Translation 🦋</h3>
+  <p class="body">The "Incarnation 2" in your cross name is not random. This is not your first time bringing these gifts forward, which is why the work feels like second nature rather than something learned. You are not building from scratch. You are translating what is already in you into a form your people can find. Your website, your offers, your content, all of it is just the container. Build it well enough that people can find it, then trust the work to do what it has always done. And because Left Angle Crosses are transpersonal, your fulfillment comes through genuine encounter: one person, one session, one real change. That is your sweet spot, not anonymous mass content.</p>
+  <div class="practice"><div class="tag">✨ Wealth Activation</div><ul>
+    <li><b>Stop describing what you do by modality.</b> Not "I do Reiki and hypnotherapy" but "I help people get unstuck at the level where they are actually stuck." That is your cross speaking.</li>
+    <li><b>Make Gate 13's safety visible in your marketing.</b> Not by claiming it, by showing it. Let your content carry the same non-judgment and depth your sessions do.</li>
+    <li><b>Lead with the arc.</b> The barber who became a Medical Reiki Master and then an RTT and hypnotherapy practitioner is a far more compelling story than a list of certifications.</li>
+    <li><b>Use Gate 44 on purpose.</b> Name the patterns you see in your content. Demonstrate your perception early in consultations. Let people feel seen before they have paid you.</li>
+    <li><b>Price for the encounter, not the hour.</b> The woman who recited your tape during a PET scan did not buy an hour. She bought a shift in how she experiences her own nervous system. Charge accordingly.</li>
+  </ul></div>
+  <div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I have earned the wisdom I carry. My pattern recognition is not something I learned, it is something I was built for. The safety I create is real and rare. I am not selling sessions, I am offering people a way back to themselves. That is worth what it is worth, and I charge accordingly."</div></div>
+</div>
+`;
+</script>
+<script>
+/* 05 OPEN CENTRES */
+CONTENT.open=`
+<div class="eyebrow2">Your Open Centres ✦</div>
+<h2 class="title">Your Client-Reading <em>Superpower</em> 📡</h2>
+<p class="intro">Your open centres are where you have felt the world most intensely, the places you absorbed and amplified what others were running. They are not weaknesses. They are your empathic portals, the spots where your clients feel most deeply seen, often before you have even said the thing you know about them. You have three: Will, Solar Plexus, and Spleen. 🦋</p>
+<p class="body">Each one is a window into your soulmate client's inner world, and each comes with messaging that makes your people stop scrolling because someone finally described exactly what they are carrying. Tap each to open it.</p>
+<details class="exp" open><summary>💪 Open Will, Willpower &amp; Worth <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"She gets what it feels like to work incredibly hard and still feel like you have not done enough, to push and push and never quite believe you have earned the right to stop."</div>
+  <p>The Will Centre is the home of ego, willpower, and self-worth. When it is defined, you have steady access to your own sense of worth. When it is open, like yours, there is no consistent motor for it, so the sense of "am I enough" is highly sensitive to your environment. You have lived this: the drive to prove yourself, the decades of building from very little, the refusal to give up. That relentless quality is your open Will amplifying determination, but it also means you spent years trying to prove your worth rather than simply living it.</p>
+  <p>The imposter syndrome you named is open Will running an old "you have to prove it" program. It is not a character flaw. And it is a lie, because you have already proved it, to every client who described what your work did for them. For your soulmate client, your open Will is exactly why you understand, at a cellular level, what it feels like to hustle from self-doubt. That understanding is what makes your clients feel safe enough to admit what is really going on.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>The deep exhaustion of trying to prove worth through constant output instead of trusting their inherent value.</li>
+  <li>Imposter syndrome that has nothing to do with capability and everything to do with an old "not enough" story.</li>
+  <li>The cycle of pushing hard, achieving something, and still not feeling like it counts.</li>
+  <li>Difficulty resting without guilt, the sense that stopping means slipping behind.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You are not behind. You have been running a system that is not yours."</li>
+  <li>"The hustle is not the problem. The belief underneath it is."</li>
+  <li>"I know this feeling because I have lived it. It changes when you work at the level where it actually lives."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>These programs do not shift with affirmations, they live in the subconscious and the nervous system. Your RTT and hypnotherapy go exactly where the not-enough story is held, and your personalised recordings keep reaching that layer for months. Your Reiki clears the energetic residue years of proving have left in the field. And your own lived experience of this terrain is what makes you the most credible guide for it.</p>
+  <h5>Content Topics</h5>
+  <p>Why imposter syndrome is not about capability · The difference between earning worth and knowing it · What the compulsive hustle looks like in the body, not the mind · Why you can achieve everything on the list and still feel empty · The specific exhaustion of women who built something real and still do not trust they belong · Why affirmations do not touch the not-enough pattern, and what does</p>
+</div></details>
+<details class="exp"><summary>🌊 Open Solar Plexus, Emotions &amp; Sensitivity <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"She gets what it feels like to carry the emotional weight of a room, to absorb what others are feeling without knowing where they end and you begin."</div>
+  <p>The Solar Plexus is the emotional centre. Defined, a person rides their own emotional wave. Open, like yours, you are an emotional amplifier, taking in and magnifying the feelings of everyone around you. This is your greatest clinical asset and your most demanding energetic reality. In a session you feel what your client feels, not metaphorically, physically. You sense the grief before they name it and the anxiety as a quality in the room before it is spoken.</p>
+  <p>This is why your sessions land. Elaine described how you helped her see "a different path that truly resonates," because you could sense what was actually true for her beneath what she thought she wanted. The catch: without clearing practices after sessions, you carry your clients' emotional weight home. That tiredness that does not lift is real. It is also exactly why your Reiki practice is not a professional add-on but a functional necessity for your own maintenance.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Chronic emotional overwhelm, feeling everything too intensely without understanding why.</li>
+  <li>The inability to name what they are feeling, because it does not fully belong to them.</li>
+  <li>Emotional exhaustion from absorbing other people's distress in caregiving, work, or relationships.</li>
+  <li>The specific loneliness of being the one who feels everything in a family or group.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"If you feel everything deeply and have never understood why, this is for you."</li>
+  <li>"The emotional weight you are carrying might not even be yours. Let's find out."</li>
+  <li>"Sensitivity without tools is suffering. Sensitivity with tools is a superpower."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>These clients have been told their whole lives that they feel too much, and that has gone subconscious as a low-level shame. Your RTT reaches where that "too much" label got installed and clears it at the root, while your recordings rewrite the belief over time. Your Reiki clears the accumulated emotional residue sensitive people carry without knowing it, and your genuine understanding means they never have to explain themselves to you.</p>
+  <h5>Content Topics</h5>
+  <p>Why highly sensitive people stay stuck in patterns therapy keeps addressing but cannot clear · How to tell your emotions apart from the ones you are carrying for others · What the body does with unprocessed emotion · Sensitivity as a clinical asset, and why it needs structure to be sustainable · Why "just set better boundaries" does not work for empaths · What changes when the shame about being "too much" is finally cleared</p>
+</div></details>
+<details class="exp"><summary>🛡️ Open Spleen, Fear, Intuition &amp; Safety <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"She gets what it feels like to live with a low-level anxiety that has no clear source, a background hum of something is wrong that never fully quiets."</div>
+  <p>The Spleen is the oldest intelligence in the body: instinctive survival awareness, immune health, moment-to-moment intuition. Open, like yours, you are exquisitely sensitive to fear frequencies, your own and other people's. This is part of why the "OH NO WHAT IF SOMEONE CALLS ME" panic feels so physical. Your open Spleen amplifies fear signals, registering threat before the mind has assessed whether it is real. That panic when your website went live was not irrational, it was your open Spleen responding to the felt sense of being visible.</p>
+  <p>The same openness that makes the fear intense is what makes you extraordinary for people who live with chronic anxiety. You understand, at a body level, fear that has no name: the low hum, the bracing, the half-readiness for something to go wrong. Practically, this means consistent grounding before sessions and before big business decisions keeps the fear signal informative instead of overwhelming. Your Reiki practice is central to that, not separate from it.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Generalised anxiety with no identifiable trigger, the sense that something is always slightly wrong.</li>
+  <li>Physical fear: tight chest, shallow breathing, disrupted sleep, the body bracing for impact.</li>
+  <li>The exhaustion of hypervigilance, constant monitoring for danger that never arrives.</li>
+  <li>Chronic illness or physical symptoms with no clear medical cause but clearly tied to stress.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"Your nervous system has been on guard so long it has forgotten what safe feels like. We can change that."</li>
+  <li>"The anxiety does not always need a reason. Sometimes it is the body holding what the mind cannot process."</li>
+  <li>"I have felt this from the inside. I know what it costs you, and I know what changes when the root is addressed."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>Fear with no clear source does not respond to talking about it. This is exactly why RTT and hypnotherapy reach what therapy cannot: the fear is subconscious, and subconscious work clears it. Your recordings bypass the conscious mind and go to where the fear is stored, the way your client did before her PET scan and "fell into a deep meditative state." Your Reiki, worked in the splenic area, addresses the somatic and immune layer too. That integrated approach is rare and genuinely powerful.</p>
+  <h5>Content Topics</h5>
+  <p>Why you cannot think your way out of anxiety, and what actually works · The nervous system in chronic fight-or-flight, and how to change it · Why your body forgot what safe feels like, and how to restore it · The link between unprocessed emotion and physical immune symptoms · Why "just breathe" does not clear anxiety · The relationship between Reiki and nervous-system restoration</p>
+</div></details>
+`;
+
+/* 06 DEFINED CENTRES */
+CONTENT.defined=`
+<div class="eyebrow2">Your Defined Centres ✦</div>
+<h2 class="title">Where You <em>Lead From</em> 🌟</h2>
+<p class="intro">Your defined centres are your steady, reliable, fixed energy, your home turf and your natural authority. You have six: Head, Ajna, Throat, G, Sacral, and Root. While your open centres make you sensitive to everyone around you, these are the solid core that lets you go deep without losing yourself.</p>
+<p class="body">That combination, a wide-open empathic radar plus a grounded centre, is exactly what makes you a great guide. Clients come to you for this. Tap each to open it.</p>
+<details class="exp" open><summary>💡 Defined Head &amp; Ajna, Your Insight Engine <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your Head (inspiration) and Ajna (mental processing) are both defined and work as a pair. You have a consistent, reliable way of thinking things through, of taking a question and returning to it from different angles until the deeper truth surfaces. This is your Gate 24 at work, the mind that circles something until it clicks.</p>
+  <p>In your sessions, this is the part of you that knows how to hold a client's story and keep going deeper rather than settling for the first surface answer. Your hypnosis recordings land because you have processed the layers yourself first.</p>
+  <h5>Practical Bit</h5><p>Trust your own conclusions. You do not need outside validation for your thinking, your mental authority is consistent. When an insight crystallizes, write it down and turn it into content. That click is your highest-converting material.</p>
+</div></details>
+<details class="exp"><summary>🗣️ Defined Throat, Your Voice That Lands <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your Throat is defined and connected to two powerful channels: 43/23 (insight to the throat) and 31/7 (the alpha). This means your communication is consistent and, at its best, arrives as a burst of genuine knowing, a flash that lands as truth rather than a carefully built argument.</p>
+  <p>This is why the post that writes itself in ten minutes, or the response to a client that pours out whole, is your best work. That is your design communicating through you, not your mind composing.</p>
+  <h5>Practical Bit</h5><p>Capture your insights the moment they arrive, in the shower, mid-session, driving. Do not over-plan content. Your most magnetic material is the spontaneous flash, lightly tidied, not the manufactured caption.</p>
+</div></details>
+<details class="exp"><summary>🧭 Defined G-Centre, Your Direction &amp; Identity <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your G-Centre holds identity, love, and direction, and yours is defined, which gives you a consistent sense of who you are and where you are headed. It carries your Gate 7 (quiet leadership) and Gate 13 (the keeper of secrets). People follow you because they feel the coherence coming from within, and they tell you things they have never said out loud because you create safety just by being present.</p>
+  <p>This is the centre most responsible for that quality your testimonials keep naming: calm, non-judgment, the feeling of being able to "go any direction."</p>
+  <h5>Practical Bit</h5><p>You do not need to reinvent your direction to please a trend. Your consistent identity is the brand. Let the safety field be felt in your content, not just claimed, and people will pre-select you before they ever book.</p>
+</div></details>
+<details class="exp"><summary>🔥 Defined Sacral, Your Renewable Engine <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The defined Sacral is the heart of being a Generator. It is your renewable life-force, the engine that lights up and sustains you for hours when you are doing work that genuinely responds to you, and goes flat when you are forcing something that does not.</p>
+  <p>This is also your authority. The gut yes and gut no live here. Every "this client feels right" and "this offer is a yes" is your Sacral talking before your mind can interrupt.</p>
+  <h5>Practical Bit</h5><p>Build your week around the work that fills this engine, not drains it. Track which sessions leave you energized rather than depleted, those are the ones to build your offers around.</p>
+</div></details>
+<details class="exp"><summary>⚙️ Defined Root, Your Steady Pressure <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Root is the centre of pressure and drive to get things done. Defined, like yours, you have a consistent relationship with pressure: it does not throw you the way it throws people with an open Root, who feel rushed and overwhelmed by it. You can hold deadlines and momentum in a steady way.</p>
+  <p>This steadiness is part of why you can sit calmly with a client in distress, you are not swept up by the pressure in the room.</p>
+  <h5>Practical Bit</h5><p>Use your steady relationship with pressure to set a realistic, consistent build pace for Empathic Ways alongside your other business. You do not need to sprint, you need to keep showing up, which your defined Root is built for.</p>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💼 What This Means for How You Work</div>
+  <p>Your six defined centres, Head, Ajna, Throat, G, Sacral, and Root, form a solid core of consistent thinking, clear communication, steady identity, renewable energy, and grounded drive. <b>This is the part of you that does not waver when you are absorbing a client's grief or fear through your open centres. It is what lets you go all the way in with someone and come back yourself.</b> Trust it. Build from it. Charge for it.</p>
+</div>
+`;
+</script>
+<script>
+/* 07 SOULMATE CLIENT */
+CONTENT.client=`
+<div class="eyebrow2">Your Soulmate Client ✦</div>
+<h2 class="title">Who You're <em>Here to Serve</em></h2>
+<p class="intro">A focused snapshot of the one person you are built to serve, drawn from your intake, your testimonials, and your design. This is not a demographic, it is an inner state. 🦋</p>
+<div class="banner"><p>"I don't really know how to explain what's going on. I just know something needs to change."</p></div>
+<h3 class="sec">She Is</h3>
+<ul class="spark">
+<li>A woman (and sometimes a man) carrying something for longer than feels normal: grief, fear, self-doubt, or a pattern she cannot stop running even though she understands it.</li>
+<li>Someone who has tried therapy, journaling, mindfulness apps, or coaching and still feels stuck at a deeper level.</li>
+<li>Highly sensitive and emotionally attuned, often told her whole life that she feels too much.</li>
+<li>In transition: a career change, a relationship ending, a health crisis, an identity shift, and needs more than strategy.</li>
+<li>Sometimes a high achiever feeling a creeping emptiness behind the achievement.</li>
+<li>A referral, someone told her about you specifically because what you did for them was not something they found elsewhere.</li>
+<li>Someone who cannot name exactly what is wrong, she just knows something needs to change and she has run out of conventional options.</li>
+</ul>
+<h3 class="sec">What She's Experiencing Right Now</h3>
+<ul class="spark">
+<li>Waking up tired after a full night's sleep, the kind of tired rest does not fix.</li>
+<li>A low-level hum of anxiety that has no name and never fully quiets.</li>
+<li>The loop: try something, feel better briefly, slide back, and the growing fear that maybe this is just how it is.</li>
+<li>Going through the motions, showing up competently but not actually present inside her own life.</li>
+<li>Physical symptoms, insomnia, tension, digestive or immune issues, that her doctor calls "stress" while no one addresses the stress.</li>
+</ul>
+<h3 class="sec">What She Actually Wants</h3>
+<ul class="spark">
+<li>To feel genuinely light, not temporarily distracted but actually cleared.</li>
+<li>To sleep without the 3am intrusions of thoughts that have no business keeping her awake.</li>
+<li>To make a decision from knowing rather than fear, and trust it.</li>
+<li>To stop running the pattern she can see clearly but cannot seem to change.</li>
+<li>A guide who has been through something real and come out with actual wisdom, and a session where something genuinely shifts and is still working three months later.</li>
+</ul>
+<div class="bizbox">
+  <div class="tag">💎 Why She Can't Find This Anywhere Else</div>
+  <p>Most therapists work at the cognitive layer, the stories and the reframing, and there is a ceiling because the pattern is not stored in the conscious mind. Most energy healers work at the subtle-body layer without the clinical structure, so the session feels beautiful and then the pattern comes back. She has usually tried both and hit the wall in each.</p>
+  <p><b>Your work goes to all three layers at once: the subconscious through RTT and hypnotherapy, the energetic body through Reiki, and the practical through NLP, with your Gate 44 spotting the pattern before she has words for it and your Gate 13 making it safe enough to surface.</b> That combination is not available in most practices, and it is not available in any app. Will, Vicki, Elaine, the PET scan client, they are the evidence. More of them are looking for you right now.</p>
+</div>
+<h3 class="sec">The Change You Provide</h3>
+<div class="ba">
+  <div class="h b">Before</div><div class="h a">After</div>
+  <div class="c left">Carrying anxiety with no name and no clear source.</div><div class="c">A nervous system that has genuinely learned what safe feels like again.</div>
+  <div class="c left">Running a pattern she understands but cannot stop.</div><div class="c">The subconscious root of the pattern cleared, not managed, cleared.</div>
+  <div class="c left">Sleeping badly, waking at 3am with the same thoughts.</div><div class="c">Real sleep, the kind that restores rather than just passes time.</div>
+  <div class="c left">Carrying emotional weight that may not even be hers.</div><div class="c">Emotional clarity, knowing what is hers and what is not.</div>
+  <div class="c left">Proving her worth through constant output and never trusting it is enough.</div><div class="c">Moving from proving to knowing, worth that does not require evidence.</div>
+</div>
+<h3 class="sec">Language She Uses</h3>
+<div class="practice">
+  <div class="tag">💬 Her Exact Words</div>
+  <ul>
+    <li>"I just feel stuck and I don't know why."</li>
+    <li>"I've tried everything, therapy, mindfulness, journaling, and I'm still here."</li>
+    <li>"I know what I should do. I just can't make myself do it."</li>
+    <li>"I'm so tired. Not just physically. Something deeper."</li>
+    <li>"My body won't let me relax. I don't remember how."</li>
+    <li>"Someone told me about you. They said you were different."</li>
+  </ul>
+</div>
+`;
+
+/* 08 WEALTH CODES (kept as-is) */
+CONTENT.wealth=`
+<div class="eyebrow2">Your Wealth Codes ✦</div>
+<h2 class="title">How Your Design <em>Makes Money</em> 💰</h2>
+<p class="intro">Your wealth does not come from volume. Not from posting every day or booking back-to-back until the calendar is full. It comes from depth, the root-level change you create with the right people in the right container. These four codes are the pathways between who you are and consistent income. Tap each to open it.</p>
+<details class="exp" open><summary>🔍 Wealth Code 1, The Pattern Revealer <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Premium clients who have already tried conventional approaches and hit the ceiling. When you demonstrate your Gate 44 ability to see and name a pattern in a single consultation, before they have paid you for a session, they recognize immediately that what you offer is different from everything they have tried.</p>
+<h5>How It Shows Up</h5><p>On a discovery call you can name what is running in someone's story in a way that feels almost uncanny. "How did you know that was the thing?" is the response. Elaine described the "control panel" session that revealed what her struggle was actually about. Vicki described how your intake probed deeper than she expected because you were tracking the real pattern. That moment of being seen, before they commit, is your most powerful conversion mechanism.</p>
+<h5>The Wealth Leak</h5><p>Not demonstrating this gift publicly. If your content is generic ("what is hypnotherapy") instead of specific ("here is the pattern I see in almost everyone who comes to me stuck in anxiety"), the code stays dormant. It activates the moment people can see you recognize things.</p>
+<h5>Wealth Activation</h5><ul><li>Create content that names specific patterns, not generic wellness education.</li><li>Lead with recognition in discovery calls, show your perception before they ask for it.</li><li>Design your intake so clients feel seen before the first paid session. That trust converts.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I see what others miss. Naming it is not a trick, it is what I was built to do, and it is worth paying for."</div></div>
+</div></details>
+<details class="exp"><summary>🕊️ Wealth Code 2, The Safety Field <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>A client relationship that forms before the session even begins. Your Gate 13 creates a quality of safety people feel in your presence, in your content, on a call, in how you describe your work. Clients who feel safe arrive pre-sold. They do not need convincing, they need to know where to pay.</p>
+<h5>How It Shows Up</h5><p>Will named it exactly: "Her calm demeanor and gentle approach allows clients to explore their feelings and understand their challenges." Clients say "I felt comfortable immediately," "non-judgmental," "I could go any direction." That safety is not a soft skill you learned, it is a frequency you carry, and it is rare.</p>
+<h5>The Wealth Leak</h5><p>Hiding behind clinical language and credentials instead of letting the safety be felt. Your website currently lists what you do, it does not yet convey what it feels like to be in your space. The code activates when the second thing becomes visible.</p>
+<h5>Wealth Activation</h5><ul><li>Let your content carry the same non-judgment your sessions do, the reader should feel what your clients feel when they arrive.</li><li>Feature the testimonials that describe the safety. Will's is gold, put it at the top of your page.</li><li>Use short video, even simple clips. Your presence is the thing, let people feel it.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"The safety I create is real and rare. People pay to feel finally able to put it down. I let them feel it before they ever book."</div></div>
+</div></details>
+<details class="exp"><summary>🌅 Wealth Code 3, The Lived Arc <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Trust at a level no certification list can manufacture. The woman who ran away at 16, raised two boys alone, built a business from nothing, found Reiki at her lowest point and went all the way to Medical Reiki Master, then RTT, then hypnotherapy, that arc is the deepest layer of your credibility. Clients who know it arrive already believing in your capacity to guide them.</p>
+<h5>How It Shows Up</h5><p>Your About page shares your arc, and it is genuinely compelling, but it is framed as personal narrative. The code activates when the arc is positioned as clinical evidence: "I know this terrain from the inside, and here is how that makes me different as your guide." Your people do not want a practitioner who studied their problem, they want one who has lived adjacent to it and found a real way through.</p>
+<h5>The Wealth Leak</h5><p>Treating your story as personal, keeping it on the About page and off your active content. The arc that brought you here is your primary magnetic differentiator. It belongs in your marketing, not just your biography.</p>
+<h5>Wealth Activation</h5><ul><li>Share specific moments of your arc that mirror your client's experience, not the whole story every time.</li><li>Connect your story to your methods: "Reiki changed me at my lowest point, which is why I know what it does for a nervous system that has given up."</li><li>Own the breadth. The barber who became a Medical Reiki Master and RTT practitioner and NLP coach is not scattered, she is layered.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"My lived arc is my credibility. I am not selling a service I studied, I am offering a way through that I walked myself."</div></div>
+</div></details>
+<details class="exp"><summary>♾️ Wealth Code 4, The Sustainable Transformer <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Clients who come back, refer others, and stay engaged because your work is not a one-session fix, it is a shift that keeps working. Vicki said it: her tape still works months later, she still listens. That longevity is not a fluke, it is the quality of change your design creates when you work from a genuine response with a client who is ready.</p>
+<h5>How It Shows Up</h5><p>Your personalised recordings are the clearest expression of this. They are not a product you add to a service, they are a continuation of the shift you started in the session, working between sessions and beyond. Every client who listens months later is generating referrals, because they describe what happened to whoever asks.</p>
+<h5>The Wealth Leak</h5><p>Not systematising the referral loop. Your best clients are your best marketing, but only if they have a clear path to send people. Right now a would-be referrer has your phone number and your website and not much else. Your funnel section fixes this.</p>
+<h5>Wealth Activation</h5><ul><li>Create a deliberate referral mechanism, a simple link or card, and a follow-up email that invites referrals after a completed program.</li><li>Make your testimonials work actively, feature the ones describing results, not just your pleasant manner.</li><li>Design offers that naturally lead to the next step: a single recording leads to a program inquiry, a program completion leads to a referral invitation.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"The change I create keeps working. My clients carry it forward, and they carry my name with it."</div></div>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💎 How the Four Work Together</div>
+  <p>The Pattern Revealer gets her seen, the Safety Field makes her stay, the Lived Arc makes her trust, and the Sustainable Transformer makes her come back and bring others. <b>Your wealth activation is not about posting more or lowering your prices for volume. It is about making your depth visible, making your arc accessible, and pricing the specific change you create at what it actually is: root-level subconscious and energetic clearing by someone who has personally walked the terrain.</b></p>
+</div>
+`;
+</script>
+<script>
+/* 09 RHYTHM */
+CONTENT.rhythm=`
+<div class="eyebrow2">Your Ideal Working Rhythm ✦</div>
+<h2 class="title">A Week That <em>Works With You</em> 🌿</h2>
+<p class="intro">A practical setup for your week, built to work with your design instead of against it, and built for the reality that Empathic Ways runs alongside your existing full-time business. We are talking ten to fifteen focused hours a week, not a sprint.</p>
+<h3 class="sec">Your Energy, Realistically</h3>
+<p class="body">As a Generator, your energy is renewable but conditional. It refills when you do work that lights you up and it goes flat when you push through obligation. So the goal is not "more hours," it is more of the right hours. Your defined Root also gives you a steady relationship with pressure, you can hold a consistent pace without being thrown by deadlines, which is exactly what building alongside another business requires.</p>
+<p class="body">Here is the part most schedules ignore: your three open centres mean every session has an energetic cost. Your open Solar Plexus absorbs your client's emotion, your open Spleen picks up their fear, your open Will amplifies their proving. Without clearing time built in, you carry it all home. That is why your Reiki practice is not a luxury, it is maintenance. Your 2nd line Hermit also needs real solitude to regenerate. Build both in on purpose, or your gifts dim.</p>
+<div class="practice">
+  <div class="tag">📅 A Weekly Rhythm Worth Trying</div>
+  <ul>
+    <li>Cap deep client work at two sessions a day, two or three days a week. Quality over volume protects both your Sacral and your open centres.</li>
+    <li>Do your insight and content work when an idea responds, not on a forced schedule. Your 43/23 channel hands you content in flashes, capture those.</li>
+    <li>Leave a real clearing buffer between sessions: a short Reiki self-treatment, a walk, anything that lets your open centres put down what is not yours.</li>
+    <li>Keep one responsive content slot a week, where you answer something real you saw, rather than producing on a calendar.</li>
+    <li>Protect at least one unstructured solitude day. Your Hermit line returns at full capacity only after genuine alone time.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📣 A Word on Content and Visibility</div>
+  <p>Your Throat is defined and connected to two channels, so your communication is consistent and most powerful when it arrives as a genuine flash of insight. <b>This means you do not need a daily-posting machine. You need to capture the insights that land mid-session or in the shower and lightly shape them into content.</b> A couple of pieces a week, one naming a pattern, one sharing a real result, beats forcing a generic post every day.</p>
+</div>
+<div class="practice stop">
+  <div class="tag">⚠️ Signs You're Working Against Your Design</div>
+  <ul>
+    <li>Dreading sessions or feeling flat afterward, a sign your Sacral is responding to work that drains rather than lights up.</li>
+    <li>Carrying a heaviness home that does not lift, your open centres absorbing client energy with no clearing buffer.</li>
+    <li>Forcing content on a schedule and hating all of it, you are initiating from the head instead of capturing the flash.</li>
+    <li>Saying yes to clients out of guilt or "I should," then resenting the calendar, a no your gut already gave that your mind overrode.</li>
+  </ul>
+</div>
+`;
+
+/* 10 PRACTICES & RITUALS */
+CONTENT.practices=`
+<div class="eyebrow2">Daily &amp; Weekly Practices ✦</div>
+<h2 class="title">Practices &amp; <em>Rituals</em> 🕯️</h2>
+<p class="intro">These are built for your specific design, Generator energy, Sacral Authority, 6/2 profile, six defined centres and three open ones, not generic wellness habits. Each one protects something your wiring actually needs. 🦋</p>
+<div class="tabhint"><span class="ar">✦</span> Six small practices, plus a custom EFT tapping script built for your design</div>
+<div class="pgrid">
+  <div class="pcard"><div class="plabel">Each morning · Sacral Authority</div><div class="ptitle">The Gut Check-In</div><ul><li>Before deciding anything, ask yourself one yes/no question out loud.</li><li>Notice the first physical response, the rise or the drop, before your mind speaks.</li><li>Move with the gut answer, treat the head's arguments as background.</li></ul></div>
+  <div class="pcard"><div class="plabel">Before sessions · Open Spleen</div><div class="ptitle">Grounding Before You Open the Door</div><ul><li>Two minutes of slow breath, feet on the floor, before any client or big decision.</li><li>A brief Reiki self-treatment on the splenic area.</li><li>Remind yourself: the fear signal is information, not instruction.</li></ul></div>
+  <div class="pcard"><div class="plabel">After sessions · Open Solar Plexus</div><div class="ptitle">Putting Down What Is Not Yours</div><ul><li>Name out loud: "That was theirs. I can set it down."</li><li>Wash your hands or step outside, a physical reset to clear absorbed emotion.</li><li>Short Reiki clearing before you re-enter your own life.</li></ul></div>
+  <div class="pcard"><div class="plabel">Weekly · 2nd Line Hermit</div><div class="ptitle">Real Solitude</div><ul><li>Block one stretch of unstructured alone time, not chores, not admin.</li><li>No performing, no producing, no showing up for anyone.</li><li>Let yourself be called back out only by a genuine yes.</li></ul></div>
+  <div class="pcard"><div class="plabel">When the imposter voice rises · Open Will</div><div class="ptitle">Read the Evidence</div><ul><li>Open your testimonials and read three, slowly.</li><li>Notice: this is your clients describing your gift, not flattery.</li><li>Say: "I have already proved it. I am allowed to simply do the work."</li></ul></div>
+  <div class="pcard"><div class="plabel">When insight lands · Defined Throat</div><div class="ptitle">Catch the Flash</div><ul><li>Keep a note open on your phone for mid-session and shower insights.</li><li>Write the raw flash down before it fades, do not polish it yet.</li><li>Later, lightly shape one into a post. That is your best content.</li></ul></div>
+</div>
+<h3 class="sec">Your Custom EFT Tapping Script 🦋</h3>
+<div class="eft-intro">
+  <p>EFT (tapping) sends a calming signal to the nervous system while you name what is true, so the body can release it. This script is built for your exact design: it targets your open Will (the worth and proving program), your open Spleen (the amplified fear behind the panic), and your 6th line tendency to wait until you feel "ready enough."</p>
+  <p><b>How to use it:</b> Tap each point gently 5 to 7 times while saying the line. Do the setup three times first, then run the rounds.</p>
+</div>
+<div class="eft-round">The Setup (Karate Chop · say 3 times)</div>
+<div class="eft-setup"><span class="ename">Side of Hand</span><span class="eline">"Even though part of me still feels like I have to prove I am enough, and part of me panics when someone actually shows up, I deeply and completely accept myself, and I am allowed to do this work."</span></div>
+<div class="eft-round">Round One: Releasing What Is Not Mine</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"This panic that rises when someone calls."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"It is old fear, amplified, not a message from reality."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"This belief that I have to prove I am enough."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"It is a program I have been running. It is not the truth."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"I have carried so much weight that was never mine to hold."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"I am allowed to set it down now."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I do not have to wait until I feel perfectly ready."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I can come down off the roof and into the work."</span></div>
+</div>
+<div class="eft-round">Round Two: Claiming My Gift</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"My clients have already told me what my work does."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"The darkness behind them has stayed lifted."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"I see the pattern before they can name it. That is my design."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"Will, Vicki, Elaine, they felt it. I can believe them."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"The safety I create is real and rare."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"My gut knows the yes before my head argues."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I am in my third phase. The role is not coming. It is now."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I am the practitioner my clients describe. I let myself be her."</span></div>
+</div>
+`;
+
+/* 11 MESSAGING */
+CONTENT.message=`
+<div class="eyebrow2">Your Magnetic Messaging ✦</div>
+<h2 class="title">How You <em>Magnetise Clients</em> 🧲</h2>
+<p class="intro">People are not searching for a Reiki master or an RTT practitioner. They are searching for the person who can finally reach the thing nothing else has reached. Your messaging needs to do one thing above all: make the right person feel like you already know what she is carrying, before she has spoken to you. 🌊</p>
+<div class="banner"><p>"Quiet authority. You do not need to convince. You need to be precise. When you describe what someone is experiencing in a way that makes her feel truly seen, that precision is your most powerful marketing tool."</p></div>
+<p class="body">Your website right now lists what you do, the modalities, the credentials. That is not wrong, it is just too broad to magnetise. The shift is not a rewrite, it is specificity: naming the exact felt experience your person is in, instead of the category of service you provide. You already have the voice, you just need to point it at one person.</p>
+<h3 class="sec">Your Voice</h3>
+<p class="body">Quiet, perceptive, non-judgmental, direct, that is the voice your clients describe and the one that converts. It comes from your Gate 13 safety field and your open Solar Plexus, you have felt what your clients feel and you can name it accurately. Your channels 43/23 and 31/7 feed your defined Throat, so your strongest communication arrives as a flash of genuine insight, not a built argument. Trust the post that writes itself in ten minutes. That is your design speaking, and it carries the frequency of real insight, which is exactly what converts.</p>
+<h3 class="sec">What Makes You Different</h3>
+<p class="body">You are a practitioner who has rebuilt herself, more than once, from the ground up. That gives you a credibility no training can replicate. And you combine RTT, hypnotherapy, Reiki, and NLP not as a menu but as one integrated approach to the same root, using whichever layer this client needs in this moment. Your client called it "she seems to employ the technique that she thinks works best", that is your Generator gut responding in real time. Lead with that, not the list of modalities.</p>
+<h3 class="sec">The Micro-Specific Advantage</h3>
+<p class="body">Same offer, sharper words. The left column is what you might say by default. The right is what actually makes your person feel found.</p>
+<div class="swap">
+  <div class="h i">Instead Of</div><div class="h s">Say This Instead</div>
+  <div class="c left">I offer Reiki and hypnotherapy for stress and anxiety.</div><div class="c say">If you have been carrying something for years that nothing has quite reached, the anxiety with no name, the pattern you understand but can't stop, that is exactly where I work. At the root, not the surface.</div>
+  <div class="c left">I help people transform their lives.</div><div class="c say">I help people get genuinely unstuck, not temporarily better, but actually different in how they feel in their own body. The change my clients describe is still working months later.</div>
+  <div class="c left">Book a free consultation.</div><div class="c say">If what I'm describing sounds like where you are right now, let's talk. No commitment, just a conversation to see if this is the right fit.</div>
+  <div class="c left">I use RTT, Reiki, and NLP.</div><div class="c say">I go to where the pattern actually lives. Subconscious, energetic, nervous system, wherever it is stored, that is where we go. The modalities are just the tools.</div>
+</div>
+<div class="practice stop">
+  <div class="tag">⛔ What to STOP Saying</div>
+  <ul>
+    <li>"Explore healing now", it does not tell your specific person why she should choose you.</li>
+    <li>"Rapid Transformational Therapy" as your lead, your soulmate client does not know what that is, and the name hides the depth.</li>
+    <li>"I combine Reiki, Hypnotherapy, and Rapid Transformational Coaching" as your main description, lead with the change, not the methods.</li>
+    <li>"Help you release what's been weighing you down", closer, but still too vague. Name what the weight actually is.</li>
+  </ul>
+</div>
+<h3 class="sec">What to START Saying, By Open Centre</h3>
+<div class="cardgrid">
+  <div class="minicard"><div class="ix">💪 From Your Open Will</div><div class="ds">"You've been working incredibly hard and it still doesn't feel like enough. That is not a motivation problem, it is a subconscious pattern, and that is exactly what I clear." · "The hustle is not your problem. The belief underneath the hustle is."</div></div>
+  <div class="minicard"><div class="ix">🌊 From Your Open Solar Plexus</div><div class="ds">"If you feel everything deeply and have been told your whole life that you feel too much, I want to work with you." · "The emotional weight you are carrying might not even be yours. In a session, we find out, and then we clear it."</div></div>
+  <div class="minicard"><div class="ix">🛡️ From Your Open Spleen</div><div class="ds">"Your nervous system has been on guard so long it has forgotten what safe feels like. We can change that at the level where the guard lives." · "You cannot think your way out of a nervous system stuck in fear. I work in the place it actually is."</div></div>
+  <div class="minicard"><div class="ix">🌅 From Your Lived Arc</div><div class="ds">"I know what it feels like to be stuck in something that won't move no matter how hard you try." · "Reiki changed me at the lowest point of my life. That is why I know what it does for a nervous system that has given up."</div></div>
+</div>
+<h3 class="sec">Content Themes That Convert</h3>
+<ul class="spark">
+<li><b>The Pattern I See.</b> Use Gate 44 openly: "The thing I see in almost everyone who comes to me still stuck after years of therapy." Your highest-converting format, it demonstrates your perception before anyone has paid a dollar.</li>
+<li><b>What Is Actually Happening in Your Body.</b> The nervous system and subconscious explained in lived language, not clinical terms. "Here is what that 3am anxiety is actually doing."</li>
+<li><b>The Arc, What Changed and Why.</b> Your story at the turning point, the Reiki discovery, the moment something shifted. These are your 31/7 leadership posts, people orient to you because they feel you have been through something real.</li>
+<li><b>Client Results, Specific Not General.</b> The woman who recited her tape during a PET scan. The one who purged her house and rebuilt her control. Specific beats general ten to one.</li>
+<li><b>The Limits of What Hasn't Worked.</b> Honest content on why therapy has a ceiling and why willpower is not the issue, mapping where they end and your work begins. It positions you without competing.</li>
+</ul>
+<h3 class="sec">Your Content Formula</h3>
+<p class="body">A simple four-move structure for a post. The labels are the moves, the examples are in your voice.</p>
+<div class="formula">
+  <div class="step"><span class="lab">HOOK · name the exact state she's in</span><div class="ex">"You have been tired for longer than you can explain. Not sleep-deprived tired. Something deeper."</div></div>
+  <div class="step"><span class="lab">AGITATE · describe it from the inside</span><div class="ex">"The 3am thoughts. The trying everything. The going through the motions while everyone thinks you're fine."</div></div>
+  <div class="step"><span class="lab">REFRAME · offer the insight</span><div class="ex">"This is not a character flaw and time will not fix it. It is a pattern stored somewhere the things you've tried cannot reach."</div></div>
+  <div class="step"><span class="lab">INVITATION · one clear next step</span><div class="ex">"If this landed for you, let's talk. Link in bio. No pressure, just an open door."</div></div>
+</div>
+`;
+</script>
+<script>
+/* 11 LOW-TICKET OFFERS */
+CONTENT.offers=`
+<div class="eyebrow2">Your Low-Ticket Offer ✦</div>
+<h2 class="title">Your <em>Entry Point</em></h2>
+<p class="intro">These are evergreen, self-led entry products. No live involvement from you once they are built. Someone discovers you, buys immediately, experiences the depth of your work, and thinks "I need the real thing." Done right, these become the most consistent source of new clients entering Empathic Ways. Tap each to open it.</p>
+<details class="exp" open><summary>🎧 The Pattern That Won't Quit, Self-Hypnosis Audio Series · $47 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>Three standalone hypnotherapy recordings, each 15 to 20 minutes, each targeting one of the most common patterns your clients carry. Built once, delivered instantly, sold indefinitely. Recording 1: Clearing the Not-Enough. Recording 2: What Your Nervous System Forgot. Recording 3: The Pattern You Keep Running.</p>
+  <h5>What They Get</h5><p>Three downloadable audio files, accessible right after purchase, a one-page PDF on how to use each one for maximum effect, and a 7-day follow-up email sequence inviting them deeper or to book a discovery call.</p>
+  <h5>Why It Works</h5><p>At $47 nobody overthinks it. They buy because one recording title described exactly what they have been carrying. They listen, something shifts even slightly, and that shift is your Gate 44 in audio form: the accurate recognition of their specific pattern, spoken straight to the subconscious. They will listen again, and they will want the real thing.</p>
+  <h5>Why It's Worth Far More Than $47</h5><p>This is genuine subconscious intervention, not a relaxation track. The same work in a 1:1 session would cost five times this. Self-paced and immediate makes it accessible, the quality of the work stays the same.</p>
+</div></details>
+<details class="exp"><summary>😴 The Sleep That Stays, Self-Guided Audio Program · $97 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>A five-day audio program for people who sleep badly, wake at 3am, and cannot quiet the mental noise the moment they lie down. No live sessions. Day 1: Why Your Mind Won't Quiet. Day 2: Clearing the Root. Day 3: What Safe Feels Like. Day 4: The Sleep Your Nervous System Needs. Day 5: From Here.</p>
+  <h5>What They Get</h5><p>Five audio recordings delivered by email or a private page, a one-page reflection guide for each day, and a Day 5 invitation to book a discovery call or ask about your signature program.</p>
+  <h5>Why It Works</h5><p>Disrupted sleep is one of the most searched wellness complaints, and your soulmate client is almost certainly living it. The five-day format builds a daily habit of working with you, so by Day 5 the relationship is already forming. The referral rate for people who finally sleep is exceptionally high.</p>
+  <h5>Why It's Worth Far More Than $97</h5><p>A single RTT session for sleep typically runs $150 to $300. This gives them five structured interventions across five days plus the teaching that helps them understand what is happening, a premium experience at a fraction of 1:1 cost.</p>
+</div></details>
+<details class="exp"><summary>📝 The Empathic Ways Blueprint, Personalised Written Assessment · $111 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>Fully asynchronous, with a light personal touch from you. They purchase, complete a detailed 10 to 12 question intake, and receive a personalised 2 to 3 page written assessment within 72 hours that names their specific pattern, what is generating it, and three direct entry points for the work. No calls, no scheduling, pure Gate 44 pattern recognition on paper.</p>
+  <h5>What They Get</h5><p>A detailed intake questionnaire, a personalised 2 to 3 page Blueprint within 72 hours, identification of their core pattern and the subconscious layer beneath it, three specific pathways toward clearing it, and a clear recommendation of which program or session fits best.</p>
+  <h5>Why It Works</h5><p>This converts into your signature program at the highest rate of any entry offer. Someone who has felt the accuracy of your pattern recognition on paper arrives at a discovery call already trusting you. Price it at $111 and credit it toward any program they join within 30 days, that removes the last hesitation.</p>
+  <h5>Why It's Worth Far More Than $111</h5><p>This is a genuine clinical assessment, a personalised reading of their specific pattern by a practitioner with your depth, indistinguishable in quality from an intake session, except it requires none of your scheduled time.</p>
+</div></details>
+<div class="bizbox">
+  <div class="tag">🔗 How These Fit the Bigger Picture</div>
+  <p>The $47 series is the low-friction taste, the $97 program deepens the relationship, and the $111 assessment is the bridge straight into your signature work. <b>Build the $47 series first, it is the simplest to create and the easiest yes, then add the assessment, then the sleep program.</b> All three run in the background generating new clients while you focus your live hours on the deep work your design is built for.</p>
+</div>
+`;
+
+/* 12 SIGNATURE PROGRAMS */
+CONTENT.programs=`
+<div class="eyebrow2">Your Signature Programs ✦</div>
+<h2 class="title">Programs Built <em>For How You Work</em> 🗝️</h2>
+<p class="intro">These are not templates, they are containers built around your specific gifts, your modalities, your Generator depth, and your soulmate client. Three options. Sit with each one and notice which your gut responds to with a clear yes. Tap each to open it.</p>
+<details class="exp" open><summary>1️⃣ The Clear Program, 6-Week Container <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>Six weeks moving through all four layers: the pattern audit, root clearing (RTT/hypnotherapy), nervous-system work, energetic clearing (Reiki), integration (NLP), and forward mapping.</li><li>Three 60-minute full sessions plus three 30-minute integration calls, alternating weeks.</li><li>A personalised hypnotherapy recording created after Week 1, plus email or text support between sessions.</li></ul>
+<h5>Why This Works</h5><p>Six weeks is long enough for real subconscious change to anchor without losing momentum. Most practitioners work one layer, this works all four, which is exactly why it reaches what nothing else has. The recording keeps the clearing going between sessions rather than starting fresh each week.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$1,500 &rarr; $2,000</span><span class="pnote">Your core signature container, the main conversion point from your funnels.</span></div>
+<div class="feel">"This is not six weeks of advice. This is six weeks of actually changing the thing, at every level where it lives. Subconscious, nervous system, energy field. If you have been stuck for years, this is why nothing else worked: they were addressing one layer. This works all of them."</div>
+</div></details>
+<details class="exp"><summary>2️⃣ The Empathic Ways Intensive, Single Deep Dive <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>One extended session, 2 to 2.5 hours: pattern mapping, a core RTT or hypnotherapy session, Reiki integration, and closing integration.</li><li>A personalised recording delivered within 72 hours, customised to their session.</li><li>A follow-up check-in call three weeks later to assess the shift and recommend next steps.</li></ul>
+<h5>Why This Works</h5><p>For clients who cannot commit to a multi-week program, this is the entry into genuine depth, a complete intervention in a single sitting. The 3-week check-in converts a strong share of intensive clients into full-program clients, because by then they have felt what the shift does and want more.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$500 &rarr; $750</span><span class="pnote">Lower-commitment entry to deep work, a natural stepping stone to the full programs.</span></div>
+<div class="feel">"Sometimes one session, done deeply enough, changes everything. This is that session. We go all the way in, once, completely, with a recording that keeps the work going."</div>
+</div></details>
+<details class="exp"><summary>3️⃣ The Empathic Ways Method, 12-Week Deep Transformation <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>Twelve weeks across all four layers: full assessment, core subconscious work, nervous-system and somatic work, energetic body work, integration and identity anchoring, and a completion and forward path.</li><li>Six 90-minute sessions fortnightly plus six 30-minute weekly check-ins, a full suite of three personalised recordings, and WhatsApp or email support throughout.</li><li>A final written integration guide personalised to their specific work.</li></ul>
+<h5>Why This Works</h5><p>This is the container for the client who has tried everything and needs the depth nothing else reached. Twelve weeks allows full rewiring across cognitive, energetic, somatic, and identity layers with enough integration time for change to land in the body, not just the mind. Your highest-touch, highest-investment, most accurate expression of what you can do when given the time and trust to go all the way in.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$3,000 &rarr; $3,500</span><span class="pnote">Your premium offer, the one that changes your monthly revenue picture with a single enrolment.</span></div>
+<div class="feel">"In twelve weeks, we are going to reach the level where the pattern lives, and change it from the root. Not understand it differently. Not manage it better. Actually change it. If you have been circling this for years and you are done circling, this is the container."</div>
+</div></details>
+`;
+</script>
+<script>
+/* MONEY PATH */
+CONTENT.money=`
+<div class="eyebrow2">Path to $10K&ndash;$20K Months ✦</div>
+<h2 class="title">The Numbers, <em>Your Way</em> 📈</h2>
+<p class="intro">This is not a projection or a promise. It is a practical model built from your real offers and your real client pipeline, designed for someone building alongside an existing full-time business. Not a sprint, a deliberate build. 💰</p>
+<p class="body">A quick honest note: these figures are illustrative, built from the offers in this blueprint, not guarantees. Your real prices come from your worth and your market, and you may land higher. The point is to show how the pieces fit, not to lock you into a number.</p>
+<div class="rev">
+  <div class="rt">Model One · The Foundation</div>
+  <div class="line"><span>2 Clear Programs @ $1,500</span><span>$3,000</span></div>
+  <div class="line"><span>3 Intensives @ $500</span><span>$1,500</span></div>
+  <div class="line"><span>1 Blueprint assessment @ $111</span><span>$111</span></div>
+  <div class="line"><span>Low-ticket audio sales (15 @ ~$47)</span><span>$705</span></div>
+  <div class="total">≈ $5,300 / month (10&ndash;12 client hours a week, alongside your existing business)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Two · The Growth</div>
+  <div class="line"><span>2 Clear Programs @ $1,500</span><span>$3,000</span></div>
+  <div class="line"><span>1 Empathic Ways Method (12-week) @ $3,500</span><span>$3,500</span></div>
+  <div class="line"><span>2 Intensives @ $500</span><span>$1,000</span></div>
+  <div class="line"><span>Blueprints + low-ticket audio (~$1,400)</span><span>$1,400</span></div>
+  <div class="total">≈ $8,900 / month (15&ndash;18 focused hours a week)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Three · The Scale</div>
+  <div class="line"><span>2 Empathic Ways Method 12-week @ $3,500</span><span>$7,000</span></div>
+  <div class="line"><span>2 Clear Programs @ $1,500</span><span>$3,000</span></div>
+  <div class="line"><span>3 Intensives @ $750</span><span>$2,250</span></div>
+  <div class="line"><span>Passive audio + Blueprint assessments</span><span>$1,500+</span></div>
+  <div class="total">≈ $13,750+ / month (built for when Empathic Ways is your primary focus)</div>
+</div>
+<h3 class="sec">The Path, Step by Step</h3>
+<ul>
+  <li><b>Month 1, Foundation.</b> Build the $111 Blueprint offer and the self-assessment lead magnet. Record the first Pattern That Won't Quit audio. Set up a simple 5-email sequence. Post twice a week, one pattern, one client result. Book three discovery calls. The goal is not revenue, it is getting the systems in place.</li>
+  <li><b>Month 2, First Revenue.</b> Launch the full audio series. Enrol your first two Clear Program clients. Aim for two or three Blueprint assessments. Target $3,000 to $4,000, and use the assessments to refine your intake.</li>
+  <li><b>Month 3+, Both Funnels Active.</b> Launch The Sleep That Stays. Both funnels running, audio generating steady low-ticket revenue. Target $5,000 to $6,000, and start positioning the Intensive for people ready for depth.</li>
+  <li><b>Months 4&ndash;6 and beyond, Premium Positioning.</b> Introduce the 12-week Method. One enrolment a month at $3,500 changes the whole picture, by Month 6 you are approaching $8,000 to $10,000 without adding client hours. From there it is a real choice: keep Empathic Ways a highly profitable part-time practice, or make it your primary focus.</li>
+</ul>
+`;
+</script>
+<script>
+/* 15 NICHE */
+CONTENT.niche=`
+<div class="eyebrow2">Your Possible Niche ✦</div>
+<h2 class="title">Naming What You <em>Actually Do</em> 🎯</h2>
+<p class="intro">Your niche is a signal, not a cage. Your design does not point to a narrow demographic, it points to an inner state: people carrying something they cannot shift through conventional means, who need a guide who has been through genuinely hard terrain. Here are a few framings to try on, and notice which one your gut says yes to.</p>
+<div class="duo">
+  <div class="bigcard">
+    <h3>Option A · The Stuck Pattern Specialist</h3>
+    <p>You become the known practitioner for people who have tried everything and are still running the same pattern. The one therapists, coaches, and GPs send their plateaued clients to.</p>
+    <p>This is a high-referral niche, and your ability to go to the root, subconscious, nervous system, energetic body, is the differentiator nobody else can match.</p>
+  </div>
+  <div class="bigcard">
+    <h3>Option B · The Sensitive Woman's Practitioner</h3>
+    <p>You build a visible presence specifically for emotionally sensitive, empathic women who have been told they are too much and whose nervous systems run in chronic overdrive.</p>
+    <p>Your open Solar Plexus and open Spleen make you uniquely credible here, you have felt what they feel, and they will know it from the way you describe their experience.</p>
+  </div>
+</div>
+<p class="body">There is also <b>Option C, the Root-Level Healer</b>, which spans both audiences with one connecting thread: the depth of the work. Not "I offer Reiki and hypnotherapy" but "I go to the level where the pattern actually lives." This is the most accurate description of what you do, and the most likely to attract the people for whom nothing else has worked. Sit with all three. Notice which one your Sacral responds to with a yes, then let that be your starting point, not your final answer.</p>
+<h3 class="sec">Two Niche Statements to Try On</h3>
+<div class="feel">"I work with people who have been stuck in the same pattern for years, anxiety that has no name, worth they cannot quite feel, sleep that will not come, and nothing else has reached the root. Using RTT, hypnotherapy, and Reiki, I go to the level where the pattern is actually stored. Subconscious. Nervous system. Energy field. And I clear it from there."</div>
+<div class="feel">"I help sensitive, emotionally attuned people stop being held hostage by their own nervous systems. If you feel everything deeply, carry anxiety with no clear source, and have tried conventional approaches that helped but did not change the root, that is exactly where my work begins. Empathic Ways."</div>
+<h3 class="sec">Who You Serve Now vs Who It's Built For</h3>
+<div class="ba">
+  <div class="h b">Who You Serve Now</div><div class="h a">Who It's Truly Built For</div>
+  <div class="c left">Stress management, broadly.</div><div class="c">People whose stress is a nervous system stuck in old fear.</div>
+  <div class="c left">Anyone seeking Reiki or hypnotherapy.</div><div class="c">People who have tried everything and hit the ceiling.</div>
+  <div class="c left">A range of presenting issues.</div><div class="c">The one carrying a pattern they understand but cannot stop.</div>
+  <div class="c left">Whoever finds the website.</div><div class="c">More Wills, Vickis, and Elaines, the ones who leave you energised.</div>
+</div>
+<div class="bizbox">
+  <div class="tag">💡 A Note on Choosing</div>
+  <p>You do not have to pick forever, and you do not have to pick today. <b>Let your authority choose: notice which framing makes your gut lift, and start speaking from there.</b> Your existing clients are the most accurate signal, the ones whose sessions left you energised rather than drained are pointing straight at your niche. The full Niche document gets built once the framing lands.</p>
+</div>
+`;
+
+/* 16 USE WITH AI */
+CONTENT.ai=`
+<div class="eyebrow2">How to Use Your Blueprint with AI ✦</div>
+<h2 class="title">Your AI <em>Co-Pilot</em> 🤖</h2>
+<p class="intro">Claude is your strategic and creative support between sessions. It helps your design specifically: as a 6/2 with a Hermit line who needs solitude, having a co-pilot draft the content and copy means the visibility work costs you far less energy. Set it up once with the instruction below and it will know your design, your voice, your offers, and your clients. 💫</p>
+<div class="prompt">
+  <div class="ptext" id="aiPrompt">You are helping me with my business, Empathic Ways (empathicways.com). Here's who I am so everything you help me with fits me.
+
+My name is Jeannine. I am a Reiki Master (Usui and Karuna), Medical Reiki Master Practitioner, Rapid Transformational Therapy practitioner, certified hypnotherapist (Mike Mandel Hypnosis Academy), and NLP coach. I have 37 years of experience in human connection and service, and I came to this work through my own healing. I work with people who have been stuck in a pattern they understand intellectually but cannot shift, people carrying chronic anxiety with no clear name, emotionally sensitive women who feel too much, and high achievers stuck in the proving-worth loop, the ones who have tried therapy and coaching and hit a ceiling because the pattern is subconscious.
+
+My Human Design: Generator, 6/2 profile, Sacral Authority. Left Angle Cross of Incarnation 2 (44/24 | 7/13). Defined centres: Head, Ajna, Throat, G, Sacral, Root. Open centres: Will, Solar Plexus, Spleen. My defined Throat carries channels 43/23 and 31/7, so my best communication arrives as a flash of genuine insight, not a built argument.
+
+My voice is quiet authority: direct, warm, perceptive, non-judgmental. I name the exact felt experience before I offer any explanation. Keep everything simple, fun, and warm, like a friend talking, with tasteful emojis. When you write for me: no em dashes, American spelling, no coaching jargon, no "transformation" buzzwords, nothing that sounds AI-generated. Write the way I speak, to a human. Reference my actual business, my offers, and my real clients (Will, Vicki, Elaine) so it feels like you truly know me. Lead with the specific change my work creates, not the names of my modalities. When something could apply to any wellness practitioner, make it more specific to me and my client.</div>
+  <button id="copyBtn">Copy Instruction ✦</button>
+</div>
+<div class="practice">
+  <div class="tag">✨ Ways to Use It</div>
+  <ul>
+    <li><b>Content.</b> Hand it your hook-agitate-reframe-invitation formula and a pattern you've noticed, and let it draft posts in your voice for you to refine.</li>
+    <li><b>Offers and launches.</b> Landing pages and email sequences for your named offers, the Clear Program, the Intensive, the audio series.</li>
+    <li><b>Decisions.</b> Ask it to reflect a choice back to you as a clean yes/no question so you can feel your gut's answer instead of arguing in your head.</li>
+    <li><b>Messaging.</b> Paste anything you've written and ask it to flag where it slips into generic language or could apply to any practitioner.</li>
+  </ul>
+</div>
+<h3 class="sec">Prompts You Can Copy &amp; Use 📋</h3>
+<p class="body">These are built for your exact design. Tap copy, paste into your Claude Project, and fill in the brackets.</p>
+<div class="promptcard"><div class="pchead"><span class="pccat">Content</span><span class="pcname">The Pattern Post</span></div><div class="pctext" id="p1">Write an Instagram post for someone who has been in therapy for years and is still stuck at the same pattern. Name the pattern without clinical language, using my hook-agitate-reframe-invitation formula. Lead with the felt experience, end with a soft invitation to talk. My voice: quiet, direct, warm, no jargon, no "transformation" buzzword.</div><div class="pcfoot"><button class="pccopy" data-copy="p1">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Email</span><span class="pcname">The Nurture Sequence</span></div><div class="pctext" id="p2">Write a 5-email nurture sequence for someone who downloaded my "What Is Your Subconscious Actually Running?" self-assessment. Emails 1 to 3 educate without pitching (why patterns persist, what layer they live in, what shifts them), emails 4 to 5 share a specific client result and invite the $111 Empathic Ways Blueprint or a discovery call. Close each one with: does this sound like where you are?</div><div class="pcfoot"><button class="pccopy" data-copy="p2">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Sales Page</span><span class="pcname">The Clear Program Landing Page</span></div><div class="pctext" id="p3">Write a landing page for my 6-week Clear Program. Lead with the specific felt experience of someone who understands her pattern but cannot shift it, and make the four-layer depth (subconscious, nervous system, energetic, integration) unmistakably clear. End with an invitation to a discovery call, no pressure, no manufactured urgency.</div><div class="pcfoot"><button class="pccopy" data-copy="p3">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Discovery Call</span><span class="pcname">The Pre-Call Script</span></div><div class="pctext" id="p4">Draft a discovery call structure for a 45-year-old woman who describes chronic anxiety with no clear source and a history of therapy that helped somewhat but did not clear the root. Give me the questions that let my Gate 44 pattern recognition show itself early, and how to frame the Clear Program or the Intensive at the end. It is a conversation, not a pitch.</div><div class="pcfoot"><button class="pccopy" data-copy="p4">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Video</span><span class="pcname">The 3am Reel Script</span></div><div class="pctext" id="p5">Write a short video script for Instagram that names the 3am thought-loop experience so precisely it feels like I already know what she's carrying. 30 to 45 seconds, my voice, end with one clear line about where this kind of pattern actually lives and a soft invitation.</div><div class="pcfoot"><button class="pccopy" data-copy="p5">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Editing</span><span class="pcname">The Generic-Language Check</span></div><div class="pctext" id="p6">Here is a piece of content I wrote: [paste]. Flag anywhere it sounds generic, clinical, or like it could have been written by any wellness practitioner. Then rewrite those parts in my voice, more specific to me and my client, leading with the felt experience.</div><div class="pcfoot"><button class="pccopy" data-copy="p6">Copy prompt ✦</button></div></div>
+`;
+
+/* 17 CLOSE */
+CONTENT.close=`
+<div class="eyebrow2">How to Use This Blueprint ✦</div>
+<h2 class="title">Where to <em>Go From Here</em> 🌙</h2>
+<p class="intro">You have the whole map now. Here is how to actually use it, instead of reading it once and filing it away.</p>
+<div class="banner"><p>"The only thing that has ever stood between you and the practice you are built for is your own willingness to believe that what you do is as remarkable as your clients keep telling you it is."</p></div>
+<h3 class="sec">Start With Your Anchors</h3>
+<p class="body">Go back to the anchor statements in your Welcome tab. Pick the one shift that feels most alive right now, the imposter voice, the panic when someone books, the permission to charge what your depth is worth, and start there. Do not try to fix everything at once. Let your gut choose which one to work with first.</p>
+<div class="practice">
+  <div class="tag">🧭 A Simple Way In</div>
+  <ul>
+    <li><b>Read it once, fully, then return one tab at a time.</b> This is a reference, not a one-time read. Come back to whichever section matches what you are working on this week.</li>
+    <li><b>Pick your one next move.</b> Most likely: record the first Pattern That Won't Quit audio, or write one pattern-naming post. One concrete thing, not the whole list.</li>
+    <li><b>Run your decisions through your Sacral, not your head.</b> When you are unsure about an offer, a client, or a price, turn it into a yes/no question and feel the gut answer first.</li>
+    <li><b>Use the AI instruction in the Use With AI tab</b> to take the content and copy load off your plate, so your energy goes to the deep work only you can do.</li>
+    <li><b>Protect your rhythm</b> as you grow: two session days, real clearing time, one solitude day. The build is sustainable only if it works with your design.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📚 A Note on Your Companion Documents</div>
+  <p>This blueprint is the foundation. <b>Two companions extend it: a dedicated Niche document, built once you feel which framing your gut says yes to, and the AI instruction you can paste into a Claude Project to keep a strategic co-pilot that already knows your design.</b> Together they turn this map into a working system.</p>
+</div>
+<div class="cta">
+  <h3>Ready?</h3>
+  <p>You have been helping people since you were a teenager protecting the friendless ones in the hallway. The Reiki, the RTT, the hypnotherapy are just the containers, the real work, the seeing, the safety, the accurate recognition of what someone is carrying, has always been yours. The business is real. It is yours. And the right people are searching for you right now.</p>
+  <a href="https://empathicways.com" target="_blank" rel="noopener">Step Into Your Aligned Business ✦</a>
+</div>
+<footer>
+  <div class="sig">I believe in you. To living your dreams. 🌙</div>
+  <div>Aurailia · Empathic Ways · empathicways.com</div>
+</footer>
+`;
+</script>
+<script>
+/* ===== NAV + RENDER ===== */
+const TABS=[
+  {id:"start",   n:"01", label:"Start Here"},
+  {id:"welcome", n:"02", label:"Welcome"},
+  {id:"design",  n:"03", label:"Your Design"},
+  {id:"cross",   n:"04", label:"Soul Purpose"},
+  {id:"open",    n:"05", label:"Open Centres"},
+  {id:"defined", n:"06", label:"Defined Centres"},
+  {id:"client",  n:"07", label:"Soulmate Client"},
+  {id:"wealth",  n:"08", label:"Wealth Codes"},
+  {id:"rhythm",  n:"09", label:"Working Rhythm"},
+  {id:"practices",n:"10", label:"Practices & Rituals"},
+  {id:"message", n:"11", label:"Magnetic Messaging"},
+  {id:"offers",  n:"12", label:"Low-Ticket Offer"},
+  {id:"programs",n:"13", label:"Signature Programs"},
+  {id:"money",   n:"14", label:"Path to $10–20K"},
+  {id:"niche",   n:"15", label:"Your Niche"},
+  {id:"ai",      n:"16", label:"Use With AI"},
+  {id:"close",   n:"17", label:"How to Use This"}
+];
+
+const navlist=document.getElementById('navlist');
+const mtabs=document.getElementById('mtabs');
+const panels=document.getElementById('panels');
+const idbar=document.querySelector('.idbar');
+
+// build the special HOME panel first (not part of the nav tabs)
+const homePanel=document.createElement('section');
+homePanel.className='panel home';
+homePanel.id='panel-home';
+homePanel.innerHTML=CONTENT.home;
+panels.appendChild(homePanel);
+
+TABS.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="nx">${t.n}</span> ${t.label}`;
+  b.dataset.id=t.id; b.onclick=()=>activate(t.id);
+  navlist.appendChild(b);
+
+  const m=document.createElement('button');
+  m.className='mtab'; m.textContent=t.label; m.dataset.id=t.id; m.onclick=()=>activate(t.id);
+  mtabs.appendChild(m);
+
+  const p=document.createElement('section');
+  p.className='panel'; p.id='panel-'+t.id;
+  p.innerHTML=CONTENT[t.id]||('<h2 class="title">'+t.label+'</h2>');
+  panels.appendChild(p);
+});
+
+function activate(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  navlist.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  mtabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  // hide the sticky identity bar on the home screen (it already states the type there)
+  if(idbar) idbar.style.display = (id==='home') ? 'none' : '';
+  // center the active mobile tab WITHIN its own strip (horizontal only) — never scroll the page
+  const am=mtabs.querySelector('button.active');
+  if(am){
+    const target=Math.max(0, am.offsetLeft-(mtabs.clientWidth/2)+(am.offsetWidth/2));
+    try{ mtabs.scrollLeft=target; }catch(e){}
+  }
+  // jump to the top instantly — scroll both the window (mobile) and the content column (desktop)
+  try{ window.scrollTo(0,0); }catch(e){}
+  try{ const c=document.querySelector('.content'); if(c) c.scrollTop=0; }catch(e){}
+}
+function goHome(){ activate('home'); }
+
+/* delegated click handling (robust against injected innerHTML + sandbox CSP that blocks inline onclick) */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#brandHome,#mbrandHome')){ goHome(); return; }
+  if(e.target.closest('#homeStartBtn')){ activate('start'); return; }
+  if(e.target.closest('#copyBtn')){ copyPrompt(); return; }
+  const pc=e.target.closest('.pccopy');
+  if(pc){
+    const src=document.getElementById(pc.dataset.copy);
+    if(src){
+      const txt=src.innerText;
+      const done=()=>{const o=pc.textContent;pc.textContent='Copied ✓';pc.classList.add('copied');setTimeout(()=>{pc.textContent=o;pc.classList.remove('copied');},2000);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+      else fallbackCopy(txt,done);
+    }
+    return;
+  }
+});
+
+/* sub-tab switching — shared by desktop buttons and mobile dropdown */
+function showSub(sub){
+  // find the panel that contains this subpanel
+  const target=document.getElementById('sub-'+sub);
+  if(!target)return;
+  const panel=target.closest('.panel');
+  // toggle panels
+  panel.querySelectorAll('.subpanel').forEach(sp=>sp.classList.toggle('active',sp.id==='sub-'+sub));
+  // sync desktop buttons
+  panel.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x.dataset.sub===sub));
+  // sync mobile dropdown
+  panel.querySelectorAll('.subnav-select select').forEach(sel=>{
+    if([...sel.options].some(o=>o.value===sub)) sel.value=sub;
+  });
+}
+function selectSub(sub){ showSub(sub); }
+/* mobile sub-tab dropdowns (delegated, since panels are injected via innerHTML) */
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('.subnav-dd');
+  if(!sel)return;
+  showSub(sel.value);
+});
+document.addEventListener('click',e=>{
+  const st=e.target.closest('.subtab');
+  if(!st)return;
+  showSub(st.dataset.sub);
+});
+
+/* copy prompt */
+function copyPrompt(){
+  const txt=document.getElementById('aiPrompt').innerText;
+  const btn=document.getElementById('copyBtn');
+  const done=()=>{btn.textContent='Copied ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy Instruction ✦';btn.classList.remove('copied');},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);
+}
+
+/* to top (throttled with rAF; tracks the scrolling element — window on mobile, .content on desktop) */
+const toTop=document.getElementById('toTop');
+const contentEl=document.querySelector('.content');
+function curScroll(){ return (contentEl && contentEl.scrollHeight>contentEl.clientHeight+4) ? contentEl.scrollTop : window.scrollY; }
+let scrollTicking=false;
+function onScroll(){
+  if(scrollTicking)return;
+  scrollTicking=true;
+  requestAnimationFrame(()=>{ toTop.classList.toggle('show',curScroll()>500); scrollTicking=false; });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+if(contentEl) contentEl.addEventListener('scroll',onScroll,{passive:true});
+toTop.onclick=()=>{ window.scrollTo(0,0); if(contentEl) contentEl.scrollTop=0; };
+
+/* init */
+activate('home');
+</script>
+</body>
+</html>
